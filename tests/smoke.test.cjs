@@ -15,7 +15,12 @@ test('resume page has every resume section', () => {
 });
 
 test('page fits the site CSP: no inline or third-party scripts, no external fonts', () => {
-  assert.doesNotMatch(html, /<script/i);
+  const scripts = [...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi)];
+  assert.equal(scripts.length, 1);
+  assert.match(scripts[0][1], /src="\/theme\.js"/);
+  assert.equal(scripts[0][2].trim(), '');
+  assert.ok(fs.existsSync(path.join(dist, 'theme.js')));
+  assert.match(html, /class="theme-toggle"/);
   assert.doesNotMatch(html, /fonts\.googleapis|fonts\.gstatic/);
   assert.doesNotMatch(html, /\sstyle="/);
 });
@@ -36,4 +41,17 @@ test('every image the page uses is served from the site and exists', () => {
     assert.match(src, /^\/assets\/logos\//);
     assert.ok(fs.existsSync(path.join(dist, src)), src);
   }
+});
+
+test('open port easter egg: hint on resume, hidden page, robots entry, not in sitemap', () => {
+  assert.match(html, /<!-- recon note: 31337\/tcp/);
+  assert.match(html, /class="egg" aria-hidden="true"/);
+  const egg = fs.readFileSync(path.join(dist, '31337', 'index.html'), 'utf8');
+  assert.match(egg, /<meta name="robots" content="noindex">/);
+  assert.doesNotMatch(egg, /—/);
+  const b64 = egg.match(/class="t-flag">([A-Za-z0-9+/=]+)/)[1];
+  assert.equal(Buffer.from(b64, 'base64').toString(), 'flag{0p3n_p0rt_f0und}');
+  assert.match(fs.readFileSync(path.join(dist, 'robots.txt'), 'utf8'), /Disallow: \/31337\//);
+  const maps = fs.readdirSync(dist).filter((f) => f.startsWith('sitemap'));
+  for (const f of maps) assert.doesNotMatch(fs.readFileSync(path.join(dist, f), 'utf8'), /31337/);
 });

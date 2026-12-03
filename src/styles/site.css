@@ -5,7 +5,7 @@
 @font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2")}
 
 :root{
-  color-scheme:light dark;
+  color-scheme:light;
   --bg:#f7f7f5;--surface:#ffffff;--surface-sunken:#eeeeeb;
   --border:#d9d9d4;--border-strong:#85857f;
   --ink:#141517;--ink-muted:#5c5e63;
@@ -16,12 +16,24 @@
   --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--space-12:48px;
   --radius-sm:2px;--radius-md:4px;--radius-lg:8px;
 }
-@media (prefers-color-scheme:dark){
-  :root{
+/* Dark tokens apply on screen when the system asks for dark (unless the visitor picked light),
+   or when the visitor picked dark with the toggle. Print always uses the light tokens. */
+@media screen and (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
     --bg:#0e0f11;--surface:#17181b;--surface-sunken:#0a0b0c;
     --border:#2a2c31;--border-strong:#6b6f78;
     --ink:#f2f2f0;--ink-muted:#a3a6ad;
     --accent:#ff5a67;--on-accent:#1a0508;--accent-tint:#3a1218;
+    color-scheme:dark;
+  }
+}
+@media screen{
+  :root[data-theme="dark"]{
+    --bg:#0e0f11;--surface:#17181b;--surface-sunken:#0a0b0c;
+    --border:#2a2c31;--border-strong:#6b6f78;
+    --ink:#f2f2f0;--ink-muted:#a3a6ad;
+    --accent:#ff5a67;--on-accent:#1a0508;--accent-tint:#3a1218;
+    color-scheme:dark;
   }
 }
 
@@ -40,9 +52,26 @@ a:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:
 .page{max-width:840px;margin:0 auto;padding:var(--space-12) var(--space-4)}
 @media (min-width:720px){.page{padding:var(--space-12) var(--space-6)}}
 
+/* Theme toggle: shown only when the script runs. The circle wash uses the View Transitions API. */
+.page{position:relative}
+.theme-toggle{display:none;position:absolute;top:var(--space-12);right:var(--space-4);width:36px;height:36px;align-items:center;justify-content:center;padding:0;border:1px solid var(--border);border-radius:50%;background:var(--surface);color:var(--ink-muted);cursor:pointer}
+@media (min-width:720px){.theme-toggle{right:var(--space-6)}}
+.js .theme-toggle{display:inline-flex}
+.theme-toggle:hover{color:var(--ink);border-color:var(--border-strong)}
+.theme-toggle:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.theme-toggle svg{width:18px;height:18px}
+.theme-toggle .i-sun{display:none}
+@media screen and (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .theme-toggle .i-sun{display:block}
+  :root:not([data-theme="light"]) .theme-toggle .i-moon{display:none}
+}
+:root[data-theme="dark"] .theme-toggle .i-sun{display:block}
+:root[data-theme="dark"] .theme-toggle .i-moon{display:none}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+
 /* Header */
 .masthead{padding-bottom:var(--space-8);border-bottom:1px solid var(--border)}
-.masthead h1{font-size:32px;line-height:40px;font-weight:600;letter-spacing:-0.015em}
+.masthead h1{padding-right:52px;font-size:32px;line-height:40px;font-weight:600;letter-spacing:-0.015em}
 .masthead .role{margin-top:var(--space-1);color:var(--ink-muted)}
 .contact{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-6);margin-top:var(--space-4);font-size:14px;line-height:20px}
 .contact li{color:var(--ink-muted)}
@@ -77,8 +106,15 @@ h3{font-size:16px;line-height:24px;font-weight:600}
 .logo{flex:none;display:flex;align-items:center;width:72px;height:24px}
 .logo img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;object-position:left center}
 .logo-sm{width:64px;height:18px}
-.lg-d{display:none!important}
-@media (prefers-color-scheme:dark){.lg-l{display:none!important}.lg-d{display:block!important}}
+.logo .lg-d{display:none}
+@media screen and (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .logo .lg-l{display:none}
+  :root:not([data-theme="light"]) .logo .lg-d{display:block}
+}
+@media screen{
+  :root[data-theme="dark"] .logo .lg-l{display:none}
+  :root[data-theme="dark"] .logo .lg-d{display:block}
+}
 .head+.role-block{margin-top:var(--space-3)}
 @media (min-width:720px){.head~.role-block{padding-left:88px}}
 .certs li{justify-content:flex-start}
@@ -92,15 +128,26 @@ h3{font-size:16px;line-height:24px;font-weight:600}
   .skills{grid-template-columns:240px 1fr;gap:var(--space-4) var(--space-6)}
 }
 
+/* Footer easter egg: text in the page color, shown when selected or hovered */
+.foot{margin-top:var(--space-12);padding-top:var(--space-4);text-align:center}
+.egg{font-family:var(--mono);font-size:12px;line-height:16px;color:var(--bg);transition:color .6s}
+.egg:hover{color:var(--border-strong)}
+.egg::selection{background:var(--accent);color:var(--on-accent)}
+
+/* Open port page */
+.eyebrow{font-family:var(--mono);font-size:12px;line-height:16px;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent);margin-bottom:var(--space-2)}
+.term{margin:0;padding:var(--space-4);overflow-x:auto;background:var(--surface-sunken);border:1px solid var(--border);border-radius:var(--radius-md);font-family:var(--mono);font-size:14px;line-height:22px;color:var(--ink-muted)}
+.t-prompt{color:var(--ink)}
+.t-flag{color:var(--accent);font-weight:500}
+.back{margin-top:var(--space-4)}
+
 /* Print: one clean light copy */
 @media print{
   :root{--bg:#ffffff;--surface:#ffffff;--ink:#000000;--ink-muted:#3a3b3e;--border:#c8c8c3;--accent:#000000}
   @page{margin:14mm 16mm}
   body{font-size:11pt;line-height:1.4}
   .page{max-width:none;padding:0}
-  .skip-link{display:none}
-  .lg-l{display:block!important}
-  .lg-d{display:none!important}
+  .skip-link,.foot,.theme-toggle{display:none!important}
   a{text-decoration:none}
   .masthead{padding-bottom:var(--space-4)}
   section{padding-top:var(--space-4)}
