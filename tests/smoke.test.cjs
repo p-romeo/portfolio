@@ -55,3 +55,8 @@ test('open port easter egg: only a console hint, hidden page, not in robots or s
   const maps = fs.readdirSync(dist).filter((f) => f.startsWith('sitemap'));
   for (const f of maps) assert.doesNotMatch(fs.readFileSync(path.join(dist, f), 'utf8'), /31337/);
 });
+
+test('no resume download files are served', () => {
+  const served = fs.readdirSync(dist).filter((f) => /\.(pdf|docx)$/i.test(f));
+  assert.deepEqual(served, []);
+});
