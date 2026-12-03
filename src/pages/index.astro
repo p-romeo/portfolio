@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 // Content mirrors Paul's base resume. Edit here; nothing else feeds the page.
 const experience = [
   {
-    org: 'Belmont Leather Company', where: 'Clifton, NJ', dates: 'Jan 2021 - Present',
+    org: 'Belmont Leather Company', where: 'Clifton, NJ', logo: '/assets/logos/belmont.webp', dates: 'Jan 2021 - Present',
     roles: [
       {
         title: 'IT Systems and Security Manager', dates: '2025 - Present',
@@ -33,7 +33,7 @@ const experience = [
     ],
   },
   {
-    org: 'Southern New Hampshire University', where: '', dates: 'Sep 2016 - May 2018',
+    org: 'Southern New Hampshire University', where: '', logo: '/assets/logos/snhu.png', dates: 'Sep 2016 - May 2018',
     roles: [
       {
         title: 'IT Help Desk Technician & Media Services Specialist', dates: '',
@@ -57,17 +57,18 @@ const projects = [
   },
 ];
 
+const comptia = '/assets/logos/comptia.png';
 const certifications = [
-  ['ISC2 SSCP', 'Nov 2026'],
-  ['CompTIA PenTest+ (PT0-003)', 'Apr 2026'],
-  ['LPI Linux Essentials', 'Aug 2025'],
-  ['CompTIA CySA+', 'Aug 2025'],
-  ['CompTIA Project+', 'Jul 2025'],
-  ['ITIL v4 Foundation', 'Dec 2024'],
-  ['CompTIA Security+', 'Jul 2024'],
-  ['CompTIA Network+', 'Jun 2024'],
-  ['CompTIA A+', 'Jun 2024'],
-  ['Google Cybersecurity Professional Certification', 'Jan 2024'],
+  { name: 'ISC2 SSCP', date: 'Nov 2026', logo: '/assets/logos/isc2.svg' },
+  { name: 'CompTIA PenTest+ (PT0-003)', date: 'Apr 2026', logo: comptia },
+  { name: 'LPI Linux Essentials', date: 'Aug 2025', logo: '/assets/logos/lpi.png' },
+  { name: 'CompTIA CySA+', date: 'Aug 2025', logo: comptia },
+  { name: 'CompTIA Project+', date: 'Jul 2025', logo: comptia },
+  { name: 'ITIL v4 Foundation', date: 'Dec 2024', logo: '/assets/logos/peoplecert.svg' },
+  { name: 'CompTIA Security+', date: 'Jul 2024', logo: comptia },
+  { name: 'CompTIA Network+', date: 'Jun 2024', logo: comptia },
+  { name: 'CompTIA A+', date: 'Jun 2024', logo: comptia },
+  { name: 'Google Cybersecurity Professional Certification', date: 'Jan 2024', mark: 'G' },
 ];
 
 const skills = [
@@ -93,9 +94,12 @@ const skills = [
     <h2 id="experience">Experience</h2>
     {experience.map((job) => (
       <article class="entry">
-        <div class="row">
-          <h3>{job.org}{job.where && <span class="where">, {job.where}</span>}</h3>
-          <span class="date">{job.dates}</span>
+        <div class="head">
+          <span class="logo"><img src={job.logo} alt="" width="56" height="28" loading="lazy" decoding="async"></span>
+          <div class="row">
+            <h3>{job.org}{job.where && <span class="where">, {job.where}</span>}</h3>
+            <span class="date">{job.dates}</span>
+          </div>
         </div>
         {job.roles.map((role) => (
           <div class="role-block">
@@ -126,9 +130,12 @@ const skills = [
   <section aria-labelledby="education">
     <h2 id="education">Education</h2>
     <div class="entry">
-      <div class="row">
-        <h3>B.S. in Cybersecurity &amp; Information Assurance<span class="where">, Western Governors University</span></h3>
-        <span class="date">Aug 2026</span>
+      <div class="head">
+        <span class="logo"><img src="/assets/logos/wgu.svg" alt="" width="56" height="28" loading="lazy" decoding="async"></span>
+        <div class="row">
+          <h3>B.S. in Cybersecurity &amp; Information Assurance<span class="where">, Western Governors University</span></h3>
+          <span class="date">Aug 2026</span>
+        </div>
       </div>
     </div>
   </section>
@@ -136,7 +143,13 @@ const skills = [
   <section aria-labelledby="certifications">
     <h2 id="certifications">Certifications</h2>
     <ul class="certs">
-      {certifications.map(([name, date]) => <li><span>{name}</span><span class="date">{date}</span></li>)}
+      {certifications.map((c) => (
+        <li>
+          <span class="logo logo-sm" aria-hidden="true">{c.logo ? <img src={c.logo} alt="" width="44" height="22" loading="lazy" decoding="async"> : <span class="mark">{c.mark}</span>}</span>
+          <span class="cert-name">{c.name}</span>
+          <span class="date">{c.date}</span>
+        </li>
+      ))}
     </ul>
   </section>
 

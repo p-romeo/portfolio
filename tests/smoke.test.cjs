@@ -28,3 +28,12 @@ test('no em dashes and no removed project items', () => {
 test('old projects page is gone', () => {
   assert.equal(fs.existsSync(path.join(dist, 'projects', 'index.html')), false);
 });
+
+test('every image the page uses is served from the site and exists', () => {
+  const srcs = [...html.matchAll(/<img[^>]+src="([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(srcs.length >= 10);
+  for (const src of srcs) {
+    assert.match(src, /^\/assets\/logos\//);
+    assert.ok(fs.existsSync(path.join(dist, src)), src);
+  }
+});
