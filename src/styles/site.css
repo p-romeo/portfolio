@@ -11,7 +11,6 @@
   --ink:#141517;--ink-muted:#5c5e63;
   --accent:#c8102e;--on-accent:#ffffff;--accent-tint:#f7dde1;
   --focus:var(--ink);
-  --logo-ground:#ffffff;--logo-ink:#141517; /* brand logos need a light ground in both themes */
   --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--space-12:48px;
@@ -71,15 +70,17 @@ h3{font-size:16px;line-height:24px;font-weight:600}
 .certs li{display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);padding:var(--space-2) 0;border-bottom:1px solid var(--border)}
 .certs li:first-child{border-top:1px solid var(--border)}
 
-/* Logos: small fixed tiles so wide and square marks line up */
+/* Logos: transparent, set straight on the page in a fixed-width slot so names line up.
+   Logos with dark ink have a light-ink copy that swaps in for dark mode. */
 .head{display:flex;align-items:center;gap:var(--space-4)}
 .head>.row{flex:1;min-width:0}
-.logo{flex:none;display:flex;align-items:center;justify-content:center;width:56px;height:28px;padding:3px;background:var(--logo-ground);border:1px solid var(--border);border-radius:var(--radius-sm)}
-.logo img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
-.logo-sm{width:44px;height:22px;padding:2px}
-.mark{font-family:var(--sans);font-weight:600;font-size:13px;line-height:1;color:var(--logo-ink)}
+.logo{flex:none;display:flex;align-items:center;width:72px;height:24px}
+.logo img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;object-position:left center}
+.logo-sm{width:64px;height:18px}
+.lg-d{display:none!important}
+@media (prefers-color-scheme:dark){.lg-l{display:none!important}.lg-d{display:block!important}}
 .head+.role-block{margin-top:var(--space-3)}
-@media (min-width:720px){.head~.role-block{padding-left:72px}}
+@media (min-width:720px){.head~.role-block{padding-left:88px}}
 .certs li{justify-content:flex-start}
 .cert-name{flex:1;min-width:0}
 
@@ -98,6 +99,8 @@ h3{font-size:16px;line-height:24px;font-weight:600}
   body{font-size:11pt;line-height:1.4}
   .page{max-width:none;padding:0}
   .skip-link{display:none}
+  .lg-l{display:block!important}
+  .lg-d{display:none!important}
   a{text-decoration:none}
   .masthead{padding-bottom:var(--space-4)}
   section{padding-top:var(--space-4)}

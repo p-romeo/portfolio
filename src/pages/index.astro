@@ -1,10 +1,23 @@
 ---
 import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
 
 // Content mirrors Paul's base resume. Edit here; nothing else feeds the page.
+const L = '/assets/logos/';
+const LOGOS = {
+  belmont: { src: L + 'belmont.webp', dark: L + 'belmont-dark.png' },
+  snhu: { src: L + 'snhu.png', dark: L + 'snhu-dark.png' },
+  wgu: { src: L + 'wgu.svg', dark: L + 'wgu-dark.svg' },
+  isc2: { src: L + 'isc2.svg', dark: L + 'isc2-dark.svg' },
+  comptia: { src: L + 'comptia.png' },
+  lpi: { src: L + 'lpi.png', dark: L + 'lpi-dark.png' },
+  peoplecert: { src: L + 'peoplecert.svg', dark: L + 'peoplecert-dark.svg' },
+  google: { src: L + 'google-g.svg' },
+};
+
 const experience = [
   {
-    org: 'Belmont Leather Company', where: 'Clifton, NJ', logo: '/assets/logos/belmont.webp', dates: 'Jan 2021 - Present',
+    org: 'Belmont Leather Company', where: 'Clifton, NJ', logo: LOGOS.belmont, dates: 'Jan 2021 - Present',
     roles: [
       {
         title: 'IT Systems and Security Manager', dates: '2025 - Present',
@@ -33,7 +46,7 @@ const experience = [
     ],
   },
   {
-    org: 'Southern New Hampshire University', where: '', logo: '/assets/logos/snhu.png', dates: 'Sep 2016 - May 2018',
+    org: 'Southern New Hampshire University', where: '', logo: LOGOS.snhu, dates: 'Sep 2016 - May 2018',
     roles: [
       {
         title: 'IT Help Desk Technician & Media Services Specialist', dates: '',
@@ -57,19 +70,21 @@ const projects = [
   },
 ];
 
-const comptia = '/assets/logos/comptia.png';
+const comptia = LOGOS.comptia;
 const certifications = [
-  { name: 'ISC2 SSCP', date: 'Nov 2026', logo: '/assets/logos/isc2.svg' },
+  { name: 'ISC2 SSCP', date: 'Nov 2026', logo: LOGOS.isc2 },
   { name: 'CompTIA PenTest+ (PT0-003)', date: 'Apr 2026', logo: comptia },
-  { name: 'LPI Linux Essentials', date: 'Aug 2025', logo: '/assets/logos/lpi.png' },
+  { name: 'LPI Linux Essentials', date: 'Aug 2025', logo: LOGOS.lpi },
   { name: 'CompTIA CySA+', date: 'Aug 2025', logo: comptia },
   { name: 'CompTIA Project+', date: 'Jul 2025', logo: comptia },
-  { name: 'ITIL v4 Foundation', date: 'Dec 2024', logo: '/assets/logos/peoplecert.svg' },
+  { name: 'ITIL v4 Foundation', date: 'Dec 2024', logo: LOGOS.peoplecert },
   { name: 'CompTIA Security+', date: 'Jul 2024', logo: comptia },
   { name: 'CompTIA Network+', date: 'Jun 2024', logo: comptia },
   { name: 'CompTIA A+', date: 'Jun 2024', logo: comptia },
-  { name: 'Google Cybersecurity Professional Certification', date: 'Jan 2024', mark: 'G' },
+  { name: 'Google Cybersecurity Professional Certification', date: 'Jan 2024', logo: LOGOS.google },
 ];
+
+const education = { logo: LOGOS.wgu };
 
 const skills = [
   ['Security tools and operations', 'Wazuh SIEM, ESET EDR, ESET PROTECT Cloud, Nmap, Wireshark, alert triage, incident investigation, endpoint security'],
@@ -95,7 +110,7 @@ const skills = [
     {experience.map((job) => (
       <article class="entry">
         <div class="head">
-          <span class="logo"><img src={job.logo} alt="" width="56" height="28" loading="lazy" decoding="async"></span>
+          <Logo logo={job.logo} />
           <div class="row">
             <h3>{job.org}{job.where && <span class="where">, {job.where}</span>}</h3>
             <span class="date">{job.dates}</span>
@@ -131,7 +146,7 @@ const skills = [
     <h2 id="education">Education</h2>
     <div class="entry">
       <div class="head">
-        <span class="logo"><img src="/assets/logos/wgu.svg" alt="" width="56" height="28" loading="lazy" decoding="async"></span>
+        <Logo logo={education.logo} />
         <div class="row">
           <h3>B.S. in Cybersecurity &amp; Information Assurance<span class="where">, Western Governors University</span></h3>
           <span class="date">Aug 2026</span>
@@ -145,7 +160,7 @@ const skills = [
     <ul class="certs">
       {certifications.map((c) => (
         <li>
-          <span class="logo logo-sm" aria-hidden="true">{c.logo ? <img src={c.logo} alt="" width="44" height="22" loading="lazy" decoding="async"> : <span class="mark">{c.mark}</span>}</span>
+          <Logo logo={c.logo} small />
           <span class="cert-name">{c.name}</span>
           <span class="date">{c.date}</span>
         </li>
