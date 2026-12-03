@@ -1,7 +1,0 @@
-I work at Belmont Leather Co., our family business selling shoe-care and leather-care products. I handle the online stores, ads, shipping tools, and day-to-day computer work. I also pack orders and prepare stock for Amazon FBA.
-
-I built our first BigCommerce store, including about 350 product listings, photos, descriptions, and prices. I manage our ads, Zendesk support setup, and shipping automation. I installed the UniFi network and ten cameras, and set up TrueNAS for shared files.
-
-I check Wazuh daily and ESET weekly, and install Windows updates manually. I fit this work around the store and warehouse duties.
-
-I graduated from WGU with a B.S. in Cybersecurity & Information Assurance in August 2026. I want to move into incident response and digital forensics. My experience in those areas comes from coursework and labs, including Autopsy, Hack The Box, and TryHackMe.

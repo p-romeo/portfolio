@@ -4,18 +4,54 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const dist = path.join(__dirname, '..', 'dist');
+const html = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 
-test('built site links to the current, consistent resume files', () => {
-  const html = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
-  const llms = fs.readFileSync(path.join(dist, 'llms.txt'), 'utf8');
-  const links = [...html.matchAll(/href="\/(Paul-Romeo-Resume-[^"]+\.(?:pdf|docx))"/g)].map((m) => m[1]);
-  assert.equal(links.length, 2);
-  assert.match(html, /Online Stores &amp; IT/);
-  assert.match(html, /shoe-care and leather-care products/);
-  assert.doesNotMatch(html, /shoe and boot business|single threat actor|payment processors|takedowns in progress/i);
-  assert.ok(llms.includes(links.find((name) => name.endsWith('.pdf'))));
-  for (const name of links) {
-    const source = name.endsWith('.pdf') ? 'Paul-Romeo-Resume.pdf' : 'tools/Paul-Romeo-Resume.docx';
-    assert.deepEqual(fs.readFileSync(path.join(dist, name)), fs.readFileSync(path.join(__dirname, '..', source)));
+test('resume page has every resume section', () => {
+  for (const id of ['experience', 'projects', 'education', 'certifications', 'skills', 'awards']) {
+    assert.match(html, new RegExp(`id="${id}"`));
   }
+  assert.match(html, /IT Systems and Security Manager/);
+  assert.match(html, /mailto:paul@paulromeo\.net/);
+});
+
+test('page fits the site CSP: no inline or third-party scripts, no external fonts', () => {
+  const scripts = [...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi)];
+  assert.equal(scripts.length, 1);
+  assert.match(scripts[0][1], /src="\/theme\.js"/);
+  assert.equal(scripts[0][2].trim(), '');
+  assert.ok(fs.existsSync(path.join(dist, 'theme.js')));
+  assert.match(html, /class="theme-toggle"/);
+  assert.doesNotMatch(html, /fonts\.googleapis|fonts\.gstatic/);
+  assert.doesNotMatch(html, /\sstyle="/);
+});
+
+test('no em dashes and no removed project items', () => {
+  assert.doesNotMatch(html, /—/);
+  assert.doesNotMatch(html, /fakeboot|storefront impersonation|takedown/i);
+});
+
+test('old projects page is gone', () => {
+  assert.equal(fs.existsSync(path.join(dist, 'projects', 'index.html')), false);
+});
+
+test('every image the page uses is served from the site and exists', () => {
+  const srcs = [...html.matchAll(/<img[^>]+src="([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(srcs.length >= 10);
+  for (const src of srcs) {
+    assert.match(src, /^\/assets\/logos\//);
+    assert.ok(fs.existsSync(path.join(dist, src)), src);
+  }
+});
+
+test('open port easter egg: only a console hint, hidden page, not in robots or sitemap', () => {
+  assert.doesNotMatch(html, /31337|7a69/);
+  assert.match(fs.readFileSync(path.join(dist, 'theme.js'), 'utf8'), /0x7a69/);
+  const egg = fs.readFileSync(path.join(dist, '31337', 'index.html'), 'utf8');
+  assert.match(egg, /<meta name="robots" content="noindex">/);
+  assert.doesNotMatch(egg, /—/);
+  const b64 = egg.match(/class="t-flag">([A-Za-z0-9+/=]+)/)[1];
+  assert.equal(Buffer.from(b64, 'base64').toString(), 'flag{0p3n_p0rt_f0und}');
+  assert.doesNotMatch(fs.readFileSync(path.join(dist, 'robots.txt'), 'utf8'), /31337/);
+  const maps = fs.readdirSync(dist).filter((f) => f.startsWith('sitemap'));
+  for (const f of maps) assert.doesNotMatch(fs.readFileSync(path.join(dist, f), 'utf8'), /31337/);
 });

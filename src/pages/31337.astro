@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+
+// Hidden easter egg. The only way in is one line in the browser console on the resume
+// (from /theme.js): the port in hex. Converting 0x7a69 to decimal gives the path.
+// The flag is base64 of flag{0p3n_p0rt_f0und}.
+const lines: [string, string][] = [
+  ['prompt', '$ nmap -sV -p 31337 paulromeo.net'],
+  ['out', 'PORT      STATE SERVICE VERSION'],
+  ['out', '31337/tcp open  elite   pr-flagd 1.0'],
+  ['out', ''],
+  ['prompt', '$ nc paulromeo.net 31337'],
+  ['out', 'pr-flagd 1.0 ready'],
+  ['prompt', '> GET /flag'],
+  ['flag', 'ZmxhZ3swcDNuX3AwcnRfZjB1bmR9'],
+  ['prompt', '> HINT'],
+  ['out', 'Encoding is not encryption.'],
+];
+---
+<Base title="31337/tcp open | Paul J Romeo"
+  description="An open port on paulromeo.net."
+  path="/31337/"
+  noindex>
+  <header class="masthead">
+    <p class="eyebrow">31337/tcp open</p>
+    <h1>You found the open port.</h1>
+    <p class="role">Good recon. One step left.</p>
+  </header>
+
+  <section aria-labelledby="session">
+    <h2 id="session">Session</h2>
+    <pre class="term">{lines.map(([kind, text]) => <span class={`t-${kind}`}>{text}{'\n'}</span>)}</pre>
+  </section>
+
+  <section aria-labelledby="next">
+    <h2 id="next">Next step</h2>
+    <p>Decode the flag and send it to <a href="mailto:paul@paulromeo.net?subject=Found%20the%20open%20port">paul@paulromeo.net</a>.</p>
+    <p class="back"><a href="/">Back to the resume</a></p>
+  </section>
+</Base>

@@ -1,0 +1,9 @@
+---
+// Transparent logo set on the page. A dark variant, when given, swaps in for dark mode (pure CSS, no script).
+interface Props { logo: { src: string; dark?: string }; small?: boolean }
+const { logo, small = false } = Astro.props;
+---
+<span class:list={['logo', { 'logo-sm': small }]} aria-hidden="true">
+  <img class:list={{ 'lg-l': logo.dark }} src={logo.src} alt="" decoding="async">
+  {logo.dark && <img class="lg-d" src={logo.dark} alt="" decoding="async">}
+</span>

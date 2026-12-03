@@ -1,26 +1,20 @@
 import type { APIRoute } from 'astro';
-import { getCollection } from 'astro:content';
 
 export const GET: APIRoute = async () => {
-  const projects = (await getCollection('projects'))
-  .filter((p) => !p.data.hidden)
-  .sort((a, b) => Number(a.data.weight ?? 99) - Number(b.data.weight ?? 99));
-  const titles = projects.map((p) => p.data.title).join(', ');
   const llms = [
-    '# Paul Joseph Romeo: Cybersecurity & IT',
+    '# Paul J Romeo: Resume',
     '',
-    '> Online stores and day-to-day IT at a family shoe-care and leather-care products business.',
-    '> WGU cybersecurity graduate working toward incident response and digital forensics.',
+    '> IT Systems and Security Manager at Belmont Leather Company, Clifton, NJ.',
+    '> B.S. in Cybersecurity & Information Assurance, Western Governors University (Aug 2026).',
     '',
     '## Pages',
     '',
-    '- [Home](https://paulromeo.net/): about, experience, certifications, skills, résumé',
-    `- [Projects](https://paulromeo.net/projects/): ${titles}`,
-    '- [Résumé (PDF)](https://paulromeo.net/Paul-Romeo-Resume-20261008.pdf): résumé download',
+    '- [Resume](https://paulromeo.net/): experience, projects, education, certifications, skills, awards',
     '',
     '## Contact',
     '',
     '- Email: paul@paulromeo.net',
+    '- LinkedIn: https://www.linkedin.com/in/paul-romeo',
     '',
   ].join('\n');
   return new Response(llms, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
