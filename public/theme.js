@@ -48,6 +48,9 @@
     });
   }
 
+  // For anyone who opens the console.
+  if (location.pathname === '/' && window.console) console.log('pr-flagd: listening on 0x7a69 | route: /{port}/');
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();

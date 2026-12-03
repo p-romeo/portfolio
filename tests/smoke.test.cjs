@@ -43,15 +43,15 @@ test('every image the page uses is served from the site and exists', () => {
   }
 });
 
-test('open port easter egg: hint on resume, hidden page, robots entry, not in sitemap', () => {
-  assert.match(html, /<!-- recon note: 31337\/tcp/);
-  assert.match(html, /class="egg" aria-hidden="true"/);
+test('open port easter egg: only a console hint, hidden page, not in robots or sitemap', () => {
+  assert.doesNotMatch(html, /31337|7a69/);
+  assert.match(fs.readFileSync(path.join(dist, 'theme.js'), 'utf8'), /0x7a69/);
   const egg = fs.readFileSync(path.join(dist, '31337', 'index.html'), 'utf8');
   assert.match(egg, /<meta name="robots" content="noindex">/);
   assert.doesNotMatch(egg, /—/);
   const b64 = egg.match(/class="t-flag">([A-Za-z0-9+/=]+)/)[1];
   assert.equal(Buffer.from(b64, 'base64').toString(), 'flag{0p3n_p0rt_f0und}');
-  assert.match(fs.readFileSync(path.join(dist, 'robots.txt'), 'utf8'), /Disallow: \/31337\//);
+  assert.doesNotMatch(fs.readFileSync(path.join(dist, 'robots.txt'), 'utf8'), /31337/);
   const maps = fs.readdirSync(dist).filter((f) => f.startsWith('sitemap'));
   for (const f of maps) assert.doesNotMatch(fs.readFileSync(path.join(dist, f), 'utf8'), /31337/);
 });

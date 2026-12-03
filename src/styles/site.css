@@ -128,12 +128,6 @@ h3{font-size:16px;line-height:24px;font-weight:600}
   .skills{grid-template-columns:240px 1fr;gap:var(--space-4) var(--space-6)}
 }
 
-/* Footer easter egg: text in the page color, shown when selected or hovered */
-.foot{margin-top:var(--space-12);padding-top:var(--space-4);text-align:center}
-.egg{font-family:var(--mono);font-size:12px;line-height:16px;color:var(--bg);transition:color .6s}
-.egg:hover{color:var(--border-strong)}
-.egg::selection{background:var(--accent);color:var(--on-accent)}
-
 /* Open port page */
 .eyebrow{font-family:var(--mono);font-size:12px;line-height:16px;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent);margin-bottom:var(--space-2)}
 .term{margin:0;padding:var(--space-4);overflow-x:auto;background:var(--surface-sunken);border:1px solid var(--border);border-radius:var(--radius-md);font-family:var(--mono);font-size:14px;line-height:22px;color:var(--ink-muted)}
@@ -147,7 +141,7 @@ h3{font-size:16px;line-height:24px;font-weight:600}
   @page{margin:14mm 16mm}
   body{font-size:11pt;line-height:1.4}
   .page{max-width:none;padding:0}
-  .skip-link,.foot,.theme-toggle{display:none!important}
+  .skip-link,.theme-toggle{display:none!important}
   a{text-decoration:none}
   .masthead{padding-bottom:var(--space-4)}
   section{padding-top:var(--space-4)}

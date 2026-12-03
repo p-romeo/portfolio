@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 
-// Hidden easter egg. Found by selecting or hovering the footer line on the resume,
-// by the comment in the page source, or by the Disallow line in robots.txt.
+// Hidden easter egg. The only way in is one line in the browser console on the resume
+// (from /theme.js): the port in hex. Converting 0x7a69 to decimal gives the path.
 // The flag is base64 of flag{0p3n_p0rt_f0und}.
 const lines: [string, string][] = [
   ['prompt', '$ nmap -sV -p 31337 paulromeo.net'],

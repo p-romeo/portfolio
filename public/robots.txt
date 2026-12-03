@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
-# 31337/tcp is listening. Nothing to see here.
-Disallow: /31337/
 
 Sitemap: https://paulromeo.net/sitemap-index.xml
