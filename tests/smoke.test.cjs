@@ -4,18 +4,27 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const dist = path.join(__dirname, '..', 'dist');
+const html = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 
-test('built site links to the current, consistent resume files', () => {
-  const html = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
-  const llms = fs.readFileSync(path.join(dist, 'llms.txt'), 'utf8');
-  const links = [...html.matchAll(/href="\/(Paul-Romeo-Resume-[^"]+\.(?:pdf|docx))"/g)].map((m) => m[1]);
-  assert.equal(links.length, 2);
-  assert.match(html, /Online Stores &amp; IT/);
-  assert.match(html, /shoe-care and leather-care products/);
-  assert.doesNotMatch(html, /shoe and boot business|single threat actor|payment processors|takedowns in progress/i);
-  assert.ok(llms.includes(links.find((name) => name.endsWith('.pdf'))));
-  for (const name of links) {
-    const source = name.endsWith('.pdf') ? 'Paul-Romeo-Resume.pdf' : 'tools/Paul-Romeo-Resume.docx';
-    assert.deepEqual(fs.readFileSync(path.join(dist, name)), fs.readFileSync(path.join(__dirname, '..', source)));
+test('resume page has every resume section', () => {
+  for (const id of ['experience', 'projects', 'education', 'certifications', 'skills', 'awards']) {
+    assert.match(html, new RegExp(`id="${id}"`));
   }
+  assert.match(html, /IT Systems and Security Manager/);
+  assert.match(html, /mailto:paul@paulromeo\.net/);
+});
+
+test('page fits the site CSP: no inline or third-party scripts, no external fonts', () => {
+  assert.doesNotMatch(html, /<script/i);
+  assert.doesNotMatch(html, /fonts\.googleapis|fonts\.gstatic/);
+  assert.doesNotMatch(html, /\sstyle="/);
+});
+
+test('no em dashes and no removed project items', () => {
+  assert.doesNotMatch(html, /—/);
+  assert.doesNotMatch(html, /fakeboot|storefront impersonation|takedown/i);
+});
+
+test('old projects page is gone', () => {
+  assert.equal(fs.existsSync(path.join(dist, 'projects', 'index.html')), false);
 });

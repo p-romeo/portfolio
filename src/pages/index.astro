@@ -1,159 +1,157 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 
-const PROJECT_COLORS = ['#3ddc97', '#4fc3f7', '#b388ff', '#ff8a65', '#ffd54f', '#4dd0e1', '#f06292', '#aed581', '#90a4ae'];
-
-// ---- certifications (same markdown source format as before) ----
-import certMd from '/src/content/certifications.md.txt?raw';
-const certs: Record<string, string>[] = [];
-for (const line of certMd.split('\n')) {
-  const m = line.match(/^- +\*\*(.+?)\*\* *\|([^|]+?)\|\s*([^|]+?)\s*(?:\|\s*(.+?)\s*)?$/);
-  if (!m) continue;
-  const b: Record<string, string> = { name: m[1], issuer: m[2].trim(), year: m[3] };
-  const extra = (m[4] || '').split('|');
-  for (const f of ['logo', 'credential_id', 'verify_url']) {
-    const v = extra.find((x) => x.trim().startsWith(f + ':'));
-    if (v) b[f] = v.trim().slice(f.length + 1);
-  }
-  certs.push(b);
-}
-
-// ---- skills (## heading + one paragraph of comma-separated items) ----
-import skillsMd from '/src/content/skills.md.txt?raw';
-const skills: { category: string; items: string[] }[] = [];
-for (const block of skillsMd.split('\n## ')) {
-  const [head, ...rest] = block.split('\n');
-  if (!rest.length || !head.trim()) continue;
-  const category = head.replace(/^##\s*/, '').trim();
-  const items = rest.join(' ').split(',').map((s) => s.trim()).filter(Boolean);
-  skills.push({ category, items });
-}
-
-import about from '/src/content/about.md.txt?raw';
-const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const aboutHtml = about.split('\n\n').map((p) => `<p>${esc(p.trim()).replace(/\n/g, ' ')}</p>`).join('');
-
-const facts = `
-<dl class="facts">
-<dt>Currently</dt><dd>Online stores and day-to-day IT, Belmont Leather Co.</dd>
-<dt>Education</dt><dd>B.S. Cybersecurity &amp; Information Assurance, WGU, graduated Aug 2026</dd>
-<dt>Career goal</dt><dd>Incident response and digital forensics</dd>
-<dt>Founder</dt><dd>Shoe and Boot Accessories 4 U (Amazon / eBay / BigCommerce)</dd>
-<dt>Outside work</dt><dd>Eagle Scout</dd>
-</dl>`;
-
-
-// ---- experience (dates restored; owner entry added) ----
-const jobs = [
+// Content mirrors Paul's base resume. Edit here; nothing else feeds the page.
+const experience = [
   {
-    role: 'Online Stores & IT', org: 'Belmont Leather Co.', dates: '2021 - Present',
-    logo: '/assets/logos/belmont.webp',
-    bullets: [
-      'Handle the online stores, ads, computer support, and shipping tools at our family shoe-care and leather-care products business. Also pack orders and prepare Amazon FBA stock.',
-      'Built the first BigCommerce store with about 350 products. Manage Amazon, Google, Bing, TikTok, and eBay ads, plus Zendesk and ChannelReply rules and macros.',
-      'Set up ShipStation automation, mini PCs, Rollo printers, and scan stations. Consistent daily shipping rose from about 120 orders to 300–500.',
-      'Installed UniFi Express, a CloudKey Plus, one U7 Pro, three managed switches, ten cameras, and Cat6 cabling. Set up TrueNAS shared files with Google Drive sync.',
-      'Check Wazuh daily and ESET weekly. Install Windows updates manually and deal with outdated apps and everyday computer problems.',
+    org: 'Belmont Leather Company', where: 'Clifton, NJ', dates: 'Jan 2021 - Present',
+    roles: [
+      {
+        title: 'IT Systems and Security Manager', dates: '2025 - Present',
+        bullets: [
+          'Administered ESET EDR and ESET PROTECT Cloud across 10 company endpoints, configuring automated threat alerts and reviewing suspicious detections.',
+          'Monitored endpoint security through Wazuh SIEM, analyzing centralized logs, reviewing alerts daily, and investigating false positives.',
+          'Investigated an ESET alert identifying a credit card skimmer on a vendor site and informed the hosting providers and affected storefront.',
+          'Investigated 3 external security incidents by analyzing indicators of compromise, preserving technical evidence, and documenting findings and recommended remediation, with no impact to company systems.',
+        ],
+      },
+      {
+        title: 'IT Manager', dates: '2023 - 2025',
+        bullets: [
+          'Built out internal infrastructure and resiliency, deploying a 16-device UniFi network serving 28 endpoints and a 10-camera UniFi Protect system with NVR recording.',
+          'Deployed a 2 TB TrueNAS storage server with SMB file shares and Acronis Cloud Backup to improve data availability and recovery.',
+          'Maintained 10 Windows endpoints across the company, addressing system availability and security.',
+        ],
+      },
+      {
+        title: 'Digital Operations Manager', dates: '2021 - 2023',
+        bullets: [
+          'Launched a BigCommerce site with 200+ products and configured payment processors, opening a direct online sales channel that has since grown to 350+ products.',
+          'Expanded the Amazon catalog and sourced additional products, driving 250% year-over-year online revenue growth for two consecutive years.',
+        ],
+      },
     ],
   },
   {
-    role: 'Owner', org: 'Shoe and Boot Accessories 4 U', dates: '',
-    logo: '/assets/logos/sba4u.webp',
-    bullets: ['Sell shoe-care and leather products, including Saphir and Angelus, through Amazon, eBay, and BigCommerce.'],
-  },
-  {
-    role: 'Theater Technician (Part-time)', org: 'Rowan University', dates: '2018 - 2020',
-    logo: '/assets/logos/rowan.png',
-    bullets: ['Set up and operated lighting and sound for theater productions. Worked with student and faculty crews during rehearsals, performances, and events.'],
-  },
-  {
-    role: 'Help Desk', org: 'Southern New Hampshire University', dates: '2017 - 2018',
-    logo: '/assets/logos/snhu.png',
-    bullets: ['Helped students with hardware problems, login issues, and software licenses.'],
-  },
-  {
-    role: 'Media Services', org: 'Southern New Hampshire University', dates: '2016 - 2018',
-    logo: '/assets/logos/snhu.png',
-    bullets: ['Covered the switchboard and supported classroom and event audio and video, with day and night shifts.'],
+    org: 'Southern New Hampshire University', where: '', dates: 'Sep 2016 - May 2018',
+    roles: [
+      {
+        title: 'IT Help Desk Technician & Media Services Specialist', dates: '',
+        bullets: [
+          'Resolved Tier 1 hardware and software issues for 200+ students, including troubleshooting and software installation.',
+          'Removed viruses from and installed required security software on 10+ student devices in line with university cybersecurity policies.',
+          'Coordinated with the network team to troubleshoot and resolve connectivity issues affecting students and staff.',
+        ],
+      },
+    ],
   },
 ];
 
-const heroTags = ['B.S. Cybersecurity, WGU', 'SSCP', 'Security+', 'CySA+', 'PenTest+', 'Incident response goal', 'Digital forensics labs']
-  .map((t) => `<span class="tag">${t}</span>`).join('');
+const projects = [
+  {
+    title: 'Cybersecurity Capstone', where: 'Western Governors University', dates: 'Aug 2026',
+    bullets: [
+      'Designed an end-to-end deployment plan for Wazuh SIEM and Cisco Duo multifactor authentication for a simulated small company.',
+      'Outlined installation steps, budget, timeline, regulatory requirements, and personnel needs for the proposed security deployment.',
+    ],
+  },
+];
 
-const badgesHtml = certs.map((b, i) => {
-  const pc = PROJECT_COLORS[i % PROJECT_COLORS.length];
-  const title = b.verify_url
-    ? `<a href="${b.verify_url}" target="_blank" rel="noopener" class="verify-link">${esc(b.name)}</a>`
-    : esc(b.name);
-  const cid = b.credential_id ? `<span class="cid">ID: ${esc(b.credential_id)}</span>` : '';
-  const logo = b.logo ? `<img src="${/^https?:/i.test(b.logo) ? b.logo : '/' + b.logo.replace(/^\/+/, '')}" alt="${esc(b.issuer)} logo" loading="lazy">` : '';
-  return `<div class="badge" data-reveal style="--d:${i * 40}ms;--pc:${pc}"><div class="xp-logo">${logo}</div><div><b>${title}</b><span>${esc(b.issuer)} · ${esc(b.year)}</span>${cid}</div></div>`;
-}).join('');
+const certifications = [
+  ['ISC2 SSCP', 'Nov 2026'],
+  ['CompTIA PenTest+ (PT0-003)', 'Apr 2026'],
+  ['LPI Linux Essentials', 'Aug 2025'],
+  ['CompTIA CySA+', 'Aug 2025'],
+  ['CompTIA Project+', 'Jul 2025'],
+  ['ITIL v4 Foundation', 'Dec 2024'],
+  ['CompTIA Security+', 'Jul 2024'],
+  ['CompTIA Network+', 'Jun 2024'],
+  ['CompTIA A+', 'Jun 2024'],
+  ['Google Cybersecurity Professional Certification', 'Jan 2024'],
+];
 
-const skillsHtml = skills.map((g, i) =>
-  `<div class="skill-group" data-reveal style="--d:${i * 40}ms;--pc:${PROJECT_COLORS[i % PROJECT_COLORS.length]}"><h3>${esc(g.category)}</h3><div class="chips">`
-  + g.items.map((it) => `<span class="chip">${esc(it)}</span>`).join('')
-  + '</div></div>').join('');
-
-const expHtml = jobs.map((j) => `
-<div class="xp" data-reveal>
-  ${j.logo ? `<div class="xp-logo"><img src="${j.logo}" alt="${esc(j.org)} logo" loading="lazy"></div>` : ''}
-  <div>
-    <b>${esc(j.role)}, ${esc(j.org)}</b>
-    ${j.dates ? `<span class="xp-dates">${esc(j.dates)}</span>` : ''}
-    ${j.bullets.map((b) => `<p>${esc(b)}</p>`).join('')}
-  </div>
-</div>`).join('');
+const skills = [
+  ['Security tools and operations', 'Wazuh SIEM, ESET EDR, ESET PROTECT Cloud, Nmap, Wireshark, alert triage, incident investigation, endpoint security'],
+  ['Systems and infrastructure', 'Windows, Kali Linux, UniFi, TrueNAS, SMB file shares, Acronis Cloud Backup, VMware, VirtualBox'],
+  ['Scripting and other tools', 'Python, Bash, Claude Code, OpenAI Codex, BigCommerce'],
+];
 ---
-<Base title="Paul Joseph Romeo, Cybersecurity and IT"
-  description="Paul Joseph Romeo: online stores and practical IT at a family business. WGU cybersecurity graduate working toward incident response and digital forensics."
+<Base title="Paul J Romeo | Resume"
+  description="Resume of Paul J Romeo, IT Systems and Security Manager at Belmont Leather Company in Clifton, NJ. B.S. in Cybersecurity and Information Assurance, Western Governors University."
   path="/">
-  <Fragment slot="nav">
-    <a href="/#about">about</a><a href="/#experience">experience</a><a href="/#certifications">certs</a><a href="/projects/">projects</a><a href="/#skills">skills</a><a href="/#resume">resume</a>
-  </Fragment>
-  <div class="hero" data-reveal><div class="wrap">
-    <div class="kicker">// practical IT · cybersecurity</div>
-    <h1>Paul Joseph Romeo</h1>
-    <p class="sub">I run online stores and handle everyday IT at our family shoe-care and leather-care products business.</p>
-    <p class="sub" style="font-family:var(--mono);color:var(--accent);font-size:1rem">&gt; <span id="typed">online stores and IT</span><span class="typed-cursor">▌</span></p>
-    <div class="tags" set:html={heroTags} />
-  </div></div>
+  <header class="masthead">
+    <h1>Paul J Romeo</h1>
+    <p class="role">IT Systems and Security Manager, Belmont Leather Company</p>
+    <ul class="contact" aria-label="Contact">
+      <li>Union, NJ</li>
+      <li><a href="mailto:paul@paulromeo.net">paul@paulromeo.net</a></li>
+      <li><a href="https://www.linkedin.com/in/paul-romeo" rel="me noopener">linkedin.com/in/paul-romeo</a></li>
+    </ul>
+  </header>
 
-  <section id="about"><div class="wrap" data-reveal>
-    <h2>About</h2>
-    <div class="about-grid"><div set:html={aboutHtml} />{facts && <Fragment set:html={facts} />}</div>
-  </div></section>
+  <section aria-labelledby="experience">
+    <h2 id="experience">Experience</h2>
+    {experience.map((job) => (
+      <article class="entry">
+        <div class="row">
+          <h3>{job.org}{job.where && <span class="where">, {job.where}</span>}</h3>
+          <span class="date">{job.dates}</span>
+        </div>
+        {job.roles.map((role) => (
+          <div class="role-block">
+            <div class="row">
+              <p class="role-title">{role.title}</p>
+              {role.dates && <span class="date">{role.dates}</span>}
+            </div>
+            <ul class="bullets">{role.bullets.map((b) => <li>{b}</li>)}</ul>
+          </div>
+        ))}
+      </article>
+    ))}
+  </section>
 
-  <section id="experience"><div class="wrap">
-    <h2>Experience</h2>
-    <div set:html={expHtml} />
-  </div></section>
+  <section aria-labelledby="projects">
+    <h2 id="projects">Projects</h2>
+    {projects.map((p) => (
+      <article class="entry">
+        <div class="row">
+          <h3>{p.title}<span class="where">, {p.where}</span></h3>
+          <span class="date">{p.dates}</span>
+        </div>
+        <ul class="bullets">{p.bullets.map((b) => <li>{b}</li>)}</ul>
+      </article>
+    ))}
+  </section>
 
-  <section id="certifications"><div class="wrap">
-    <h2>Certifications</h2>
-    <div class="badges" set:html={badgesHtml} />
-  </div></section>
-
-  <section id="skills"><div class="wrap">
-    <h2>Skills</h2>
-    <div set:html={skillsHtml} />
-  </div></section>
-
-  <section id="case-study"><div class="wrap" data-reveal>
-    <h2>Research: fake shoe storefronts</h2>
-    <p>I mapped <b>14 fake storefronts</b> and <b>eight checkout domains</b> impersonating real shoe and leather businesses. I used public website and domain records to document the connections.</p>
-    <p>Explore the evidence at <a href="https://fakeboot.paulromeo.net" rel="noopener">fakeboot.paulromeo.net</a>.</p>
-  </div></section>
-
-  <section id="resume"><div class="wrap" data-reveal>
-    <h2>Résumé</h2>
-    <div class="resume-card">
-      <div><b>Download a copy</b><br><span style="color:var(--muted);font-size:.9rem">Available as PDF or Word.</span></div>
-      <a class="btn" href="/Paul-Romeo-Resume-20261008.pdf" download>↓ Download PDF</a>
-      <a class="btn ghost" href="/Paul-Romeo-Resume-20261008.docx" download>↓ Download Word</a>
-      <a class="btn ghost" href="mailto:paul@paulromeo.net">✉ Contact me</a>
+  <section aria-labelledby="education">
+    <h2 id="education">Education</h2>
+    <div class="entry">
+      <div class="row">
+        <h3>B.S. in Cybersecurity &amp; Information Assurance<span class="where">, Western Governors University</span></h3>
+        <span class="date">Aug 2026</span>
+      </div>
     </div>
-  </div></section>
+  </section>
+
+  <section aria-labelledby="certifications">
+    <h2 id="certifications">Certifications</h2>
+    <ul class="certs">
+      {certifications.map(([name, date]) => <li><span>{name}</span><span class="date">{date}</span></li>)}
+    </ul>
+  </section>
+
+  <section aria-labelledby="skills">
+    <h2 id="skills">Skills</h2>
+    <dl class="skills">
+      {skills.map(([group, items]) => <><dt>{group}</dt><dd>{items}</dd></>)}
+    </dl>
+  </section>
+
+  <section aria-labelledby="awards">
+    <h2 id="awards">Awards</h2>
+    <div class="row">
+      <p>Eagle Scout Award</p>
+      <span class="date">Oct 2014</span>
+    </div>
+  </section>
 </Base>
