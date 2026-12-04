@@ -4,7 +4,8 @@ import '../styles/site.css';
 interface Props { title: string; description: string; path: string; noindex?: boolean; }
 const { title, description, path, noindex = false } = Astro.props;
 const canonical = `https://paulromeo.net${path}`;
-const ogImage = 'https://paulromeo.net/assets/icons/apple-touch-icon.png';
+const ogImage = 'https://paulromeo.net/assets/og-card.png';
+const ogAlt = 'Paul J Romeo, IT Systems and Security Manager, Belmont Leather Company';
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -29,10 +30,14 @@ const ogImage = 'https://paulromeo.net/assets/icons/apple-touch-icon.png';
   <meta property="og:description" content={description}>
   <meta property="og:url" content={canonical}>
   <meta property="og:image" content={ogImage}>
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content={ogAlt}>
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content={title}>
   <meta name="twitter:description" content={description}>
   <meta name="twitter:image" content={ogImage}>
+  <meta name="twitter:image:alt" content={ogAlt}>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>

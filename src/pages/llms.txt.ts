@@ -9,7 +9,7 @@ export const GET: APIRoute = async () => {
     '',
     '## Pages',
     '',
-    '- [Resume](https://paulromeo.net/): experience, projects, education, certifications, skills, awards',
+    '- [Resume](https://paulromeo.net/): experience, projects, education, certifications, skills',
     '',
     '## Contact',
     '',

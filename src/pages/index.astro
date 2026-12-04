@@ -39,8 +39,7 @@ const experience = [
       {
         title: 'Digital Operations Manager', dates: '2021 - 2023',
         bullets: [
-          'Launched a BigCommerce site with 200+ products and configured payment processors, opening a direct online sales channel that has since grown to 350+ products.',
-          'Expanded the Amazon catalog and sourced additional products, driving 250% year-over-year online revenue growth for two consecutive years.',
+          'Launched a BigCommerce site with 200+ products.',
         ],
       },
     ],
@@ -64,7 +63,7 @@ const projects = [
   {
     title: 'Cybersecurity Capstone', where: 'Western Governors University', dates: 'Aug 2026',
     bullets: [
-      'Designed an end-to-end deployment plan for Wazuh SIEM and Cisco Duo multifactor authentication for a simulated small company.',
+      'Wrote an end-to-end deployment plan for Wazuh SIEM and Cisco Duo multifactor authentication for a simulated small company.',
       'Outlined installation steps, budget, timeline, regulatory requirements, and personnel needs for the proposed security deployment.',
     ],
   },
@@ -82,6 +81,7 @@ const certifications = [
   { name: 'CompTIA Network+', date: 'Jun 2024', logo: comptia },
   { name: 'CompTIA A+', date: 'Jun 2024', logo: comptia },
   { name: 'Google Cybersecurity Professional Certification', date: 'Jan 2024', logo: LOGOS.google },
+  { name: 'Eagle Scout Award', date: 'Oct 2014' },
 ];
 
 const education = { logo: LOGOS.wgu };
@@ -160,7 +160,7 @@ const skills = [
     <ul class="certs">
       {certifications.map((c) => (
         <li>
-          <Logo logo={c.logo} small />
+          {c.logo ? <Logo logo={c.logo} small /> : <span class="logo logo-sm" aria-hidden="true"></span>}
           <span class="cert-name">{c.name}</span>
           <span class="date">{c.date}</span>
         </li>
@@ -173,13 +173,5 @@ const skills = [
     <dl class="skills">
       {skills.map(([group, items]) => <><dt>{group}</dt><dd>{items}</dd></>)}
     </dl>
-  </section>
-
-  <section aria-labelledby="awards">
-    <h2 id="awards">Awards</h2>
-    <div class="row">
-      <p>Eagle Scout Award</p>
-      <span class="date">Oct 2014</span>
-    </div>
   </section>
 </Base>
