@@ -67,4 +67,6 @@ test('link preview uses the name and title card', () => {
   assert.ok(fs.existsSync(path.join(dist, 'assets', 'og-card.png')));
   assert.doesNotMatch(html, /id="awards"|250%/);
   assert.doesNotMatch(html, /Eagle Scout/);
+  assert.doesNotMatch(html, /Acronis/i);
+  assert.match(html, /TrueNAS/);
 });
