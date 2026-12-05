@@ -32,15 +32,14 @@ const experience = [
         title: 'IT Manager', dates: '2023 - 2025',
         bullets: [
           'Built out internal infrastructure and resiliency, deploying a 16-device UniFi network serving 28 endpoints and a 10-camera UniFi Protect system with NVR recording.',
-          'Deployed a 2 TB TrueNAS storage server with SMB file shares and Acronis Cloud Backup to improve data availability and recovery.',
+          'Deployed a 2 TB TrueNAS storage server with SMB file shares to improve data availability and recovery.',
           'Maintained 10 Windows endpoints across the company, addressing system availability and security.',
         ],
       },
       {
         title: 'Digital Operations Manager', dates: '2021 - 2023',
         bullets: [
-          'Launched a BigCommerce site with 200+ products and configured payment processors, opening a direct online sales channel that has since grown to 350+ products.',
-          'Expanded the Amazon catalog and sourced additional products, driving 250% year-over-year online revenue growth for two consecutive years.',
+          'Launched a BigCommerce site with 200+ products.',
         ],
       },
     ],
@@ -64,7 +63,7 @@ const projects = [
   {
     title: 'Cybersecurity Capstone', where: 'Western Governors University', dates: 'Aug 2026',
     bullets: [
-      'Designed an end-to-end deployment plan for Wazuh SIEM and Cisco Duo multifactor authentication for a simulated small company.',
+      'Wrote an end-to-end deployment plan for Wazuh SIEM and Cisco Duo multifactor authentication for a simulated small company.',
       'Outlined installation steps, budget, timeline, regulatory requirements, and personnel needs for the proposed security deployment.',
     ],
   },
@@ -87,9 +86,9 @@ const certifications = [
 const education = { logo: LOGOS.wgu };
 
 const skills = [
-  ['Security tools and operations', 'Wazuh SIEM, ESET EDR, ESET PROTECT Cloud, Nmap, Wireshark, alert triage, incident investigation, endpoint security'],
-  ['Systems and infrastructure', 'Windows, Kali Linux, UniFi, TrueNAS, SMB file shares, Acronis Cloud Backup, VMware, VirtualBox'],
-  ['Scripting and other tools', 'Python, Bash, Claude Code, OpenAI Codex, BigCommerce'],
+  ['Security tools and operations', 'Wazuh SIEM, ESET EDR, ESET PROTECT Cloud, Nmap, Wireshark, alert triage, incident investigation, endpoint security, phishing triage, abuse reporting, OSINT and domain research'],
+  ['Systems and infrastructure', 'Windows, Kali Linux, UniFi, TrueNAS, SMB file shares, VMware, VirtualBox, Cloudflare (DNS, TLS, Workers, security headers), Proton Mail on a custom domain, Home Assistant'],
+  ['Scripting and other tools', 'Python, Bash, Git, GitHub, Claude Code, OpenAI Codex, BigCommerce'],
 ];
 ---
 <Base title="Paul J Romeo | Resume"
@@ -173,13 +172,5 @@ const skills = [
     <dl class="skills">
       {skills.map(([group, items]) => <><dt>{group}</dt><dd>{items}</dd></>)}
     </dl>
-  </section>
-
-  <section aria-labelledby="awards">
-    <h2 id="awards">Awards</h2>
-    <div class="row">
-      <p>Eagle Scout Award</p>
-      <span class="date">Oct 2014</span>
-    </div>
   </section>
 </Base>

@@ -7,7 +7,7 @@ const dist = path.join(__dirname, '..', 'dist');
 const html = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 
 test('resume page has every resume section', () => {
-  for (const id of ['experience', 'projects', 'education', 'certifications', 'skills', 'awards']) {
+  for (const id of ['experience', 'projects', 'education', 'certifications', 'skills']) {
     assert.match(html, new RegExp(`id="${id}"`));
   }
   assert.match(html, /IT Systems and Security Manager/);
@@ -59,4 +59,15 @@ test('open port easter egg: only a console hint, hidden page, not in robots or s
 test('no resume download files are served', () => {
   const served = fs.readdirSync(dist).filter((f) => /\.(pdf|docx)$/i.test(f));
   assert.deepEqual(served, []);
+});
+
+test('link preview uses the name and title card', () => {
+  assert.match(html, /<meta property="og:image" content="https:\/\/paulromeo\.net\/assets\/og-card\.png">/);
+  assert.match(html, /<meta name="twitter:card" content="summary_large_image">/);
+  assert.ok(fs.existsSync(path.join(dist, 'assets', 'og-card.png')));
+  assert.doesNotMatch(html, /id="awards"|250%/);
+  assert.doesNotMatch(html, /Eagle Scout/);
+  assert.doesNotMatch(html, /Acronis/i);
+  assert.match(html, /TrueNAS/);
+  for (const k of ['Cloudflare', 'GitHub', 'phishing triage', 'OSINT', 'Proton Mail', 'Home Assistant', 'Claude Code']) assert.ok(html.includes(k), k);
 });
