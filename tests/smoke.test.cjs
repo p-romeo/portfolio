@@ -66,5 +66,5 @@ test('link preview uses the name and title card', () => {
   assert.match(html, /<meta name="twitter:card" content="summary_large_image">/);
   assert.ok(fs.existsSync(path.join(dist, 'assets', 'og-card.png')));
   assert.doesNotMatch(html, /id="awards"|250%/);
-  assert.match(html, /Eagle Scout Award/);
+  assert.doesNotMatch(html, /Eagle Scout/);
 });
