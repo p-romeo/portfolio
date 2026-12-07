@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 
 export const GET: APIRoute = async () => {
   const llms = [
-    '# Paul J Romeo: Resume',
+    '# Paul Romeo: Resume',
     '',
     '> IT and Security Administrator at Belmont Leather Company, Clifton, NJ.',
     '> B.S. in Cybersecurity & Information Assurance, Western Governors University (Aug 2026).',
