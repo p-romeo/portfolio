@@ -11,6 +11,8 @@ test('resume page has every resume section', () => {
     assert.match(html, new RegExp(`id="${id}"`));
   }
   assert.match(html, /IT and Security Administrator/);
+  for (const t of ['IT Administrator', 'E-commerce Operations Specialist']) assert.ok(html.includes(t), t);
+  for (const t of ['IT Manager', 'Digital Operations Manager', 'Security Manager']) assert.ok(!html.includes(t), t);
   assert.match(html, /mailto:paul@paulromeo\.net/);
 });
 
