@@ -70,6 +70,8 @@ test('link preview uses the name and title card', () => {
   assert.ok(fs.existsSync(path.join(dist, 'assets', 'og-card.png')));
   assert.doesNotMatch(html, /id="awards"|250%/);
   assert.doesNotMatch(html, /Eagle Scout/);
+  assert.doesNotMatch(html, /Paul J\b|>J<\/span>/);
+  assert.match(html, /<title>Paul Romeo \| Resume<\/title>/);
   assert.doesNotMatch(html, /Acronis/i);
   assert.match(html, /TrueNAS/);
   for (const k of ['Cloudflare', 'GitHub', 'phishing triage', 'OSINT', 'Proton Mail', 'Home Assistant', 'Claude Code']) assert.ok(html.includes(k), k);
