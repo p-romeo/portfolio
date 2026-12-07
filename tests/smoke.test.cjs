@@ -71,3 +71,16 @@ test('link preview uses the name and title card', () => {
   assert.match(html, /TrueNAS/);
   for (const k of ['Cloudflare', 'GitHub', 'phishing triage', 'OSINT', 'Proton Mail', 'Home Assistant', 'Claude Code']) assert.ok(html.includes(k), k);
 });
+
+test('bold layout: hero, at-a-glance row, and Experience first in the chosen order', () => {
+  assert.match(html, /<main id="main" class="page bold">/);
+  assert.match(html, /class="hero"/);
+  assert.match(html, /class="stats"/);
+  const order = [...html.matchAll(/<h2 id="([a-z]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(order, ['experience', 'certifications', 'skills', 'projects', 'education']);
+  const certCount = (html.match(/class="cert-name"/g) || []).length;
+  assert.match(html, new RegExp(`<span class="n">${certCount}</span><span class="k">Certifications</span>`));
+  assert.match(fs.readFileSync(path.join(dist, 'theme.js'), 'utf8'), /IntersectionObserver/);
+  const egg = fs.readFileSync(path.join(dist, '31337', 'index.html'), 'utf8');
+  assert.match(egg, /<main id="main" class="page">/);
+});

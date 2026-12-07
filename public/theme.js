@@ -25,6 +25,7 @@
   }
 
   function init() {
+    reveal();
     var btn = document.querySelector('.theme-toggle');
     if (!btn) return;
     label(btn);
@@ -46,6 +47,22 @@
         );
       });
     });
+  }
+
+  // Home page (Bold layout): each section fades up as it scrolls into view.
+  // Sections already on screen show at once. Skipped when the visitor asks for less motion.
+  function reveal() {
+    if (!document.querySelector('main.bold')) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    var secs = Array.prototype.slice.call(document.querySelectorAll('main.bold > section'));
+    secs.forEach(function (s) { if (s.getBoundingClientRect().top < innerHeight) s.classList.add('in'); });
+    root.classList.add('rv-on');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    secs.forEach(function (s) { io.observe(s); });
   }
 
   // For anyone who opens the console.

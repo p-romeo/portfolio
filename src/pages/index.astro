@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 
 // Content mirrors Paul's base resume. Edit here; nothing else feeds the page.
+// Layout is the Bold design: ink hero, at-a-glance row, then Experience, Certifications, Skills, Projects, Education.
 const L = '/assets/logos/';
 const LOGOS = {
   belmont: { src: L + 'belmont.webp', dark: L + 'belmont-dark.png' },
@@ -93,16 +94,26 @@ const skills = [
 ---
 <Base title="Paul J Romeo | Resume"
   description="Resume of Paul J Romeo, IT Systems and Security Manager at Belmont Leather Company in Clifton, NJ. B.S. in Cybersecurity and Information Assurance, Western Governors University."
-  path="/">
-  <header class="masthead">
-    <h1>Paul J Romeo</h1>
-    <p class="role">IT Systems and Security Manager, Belmont Leather Company</p>
-    <ul class="contact" aria-label="Contact">
-      <li>Union, NJ</li>
-      <li><a href="mailto:paul@paulromeo.net">paul@paulromeo.net</a></li>
-      <li><a href="https://www.linkedin.com/in/paul-romeo" rel="me noopener">linkedin.com/in/paul-romeo</a></li>
-    </ul>
-  </header>
+  path="/"
+  variant="bold">
+  <div class="hero">
+    <span class="signal" aria-hidden="true"></span>
+    <header class="masthead">
+      <h1><span class="w">Paul</span> <span class="w">J</span> <span class="w">Romeo</span></h1>
+      <p class="role">IT Systems and Security Manager, Belmont Leather Company</p>
+      <ul class="contact" aria-label="Contact">
+        <li>Union, NJ</li>
+        <li><a href="mailto:paul@paulromeo.net">paul@paulromeo.net</a></li>
+        <li><a href="https://www.linkedin.com/in/paul-romeo" rel="me noopener">linkedin.com/in/paul-romeo</a></li>
+      </ul>
+    </header>
+  </div>
+
+  <div class="stats" aria-label="At a glance">
+    <div><span class="n">{certifications.length}</span><span class="k">Certifications</span></div>
+    <div><span class="n">B.S.</span><span class="k">Cybersecurity, WGU</span></div>
+    <div><span class="n">2021</span><span class="k">At Belmont since</span></div>
+  </div>
 
   <section aria-labelledby="experience">
     <h2 id="experience">Experience</h2>
@@ -126,6 +137,26 @@ const skills = [
         ))}
       </article>
     ))}
+  </section>
+
+  <section aria-labelledby="certifications">
+    <h2 id="certifications">Certifications</h2>
+    <ul class="certs">
+      {certifications.map((c) => (
+        <li>
+          <Logo logo={c.logo} small />
+          <span class="cert-name">{c.name}</span>
+          <span class="date">{c.date}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="skills">
+    <h2 id="skills">Skills</h2>
+    <dl class="skills">
+      {skills.map(([group, items]) => <><dt>{group}</dt><dd>{items}</dd></>)}
+    </dl>
   </section>
 
   <section aria-labelledby="projects">
@@ -152,25 +183,5 @@ const skills = [
         </div>
       </div>
     </div>
-  </section>
-
-  <section aria-labelledby="certifications">
-    <h2 id="certifications">Certifications</h2>
-    <ul class="certs">
-      {certifications.map((c) => (
-        <li>
-          <Logo logo={c.logo} small />
-          <span class="cert-name">{c.name}</span>
-          <span class="date">{c.date}</span>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <section aria-labelledby="skills">
-    <h2 id="skills">Skills</h2>
-    <dl class="skills">
-      {skills.map(([group, items]) => <><dt>{group}</dt><dd>{items}</dd></>)}
-    </dl>
   </section>
 </Base>
