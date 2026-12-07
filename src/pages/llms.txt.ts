@@ -4,7 +4,7 @@ export const GET: APIRoute = async () => {
   const llms = [
     '# Paul J Romeo: Resume',
     '',
-    '> IT Systems and Security Manager at Belmont Leather Company, Clifton, NJ.',
+    '> IT and Security Administrator at Belmont Leather Company, Clifton, NJ.',
     '> B.S. in Cybersecurity & Information Assurance, Western Governors University (Aug 2026).',
     '',
     '## Pages',

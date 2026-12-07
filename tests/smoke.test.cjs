@@ -10,7 +10,10 @@ test('resume page has every resume section', () => {
   for (const id of ['experience', 'projects', 'education', 'certifications', 'skills']) {
     assert.match(html, new RegExp(`id="${id}"`));
   }
-  assert.match(html, /IT Systems and Security Manager/);
+  assert.match(html, /IT and Security Administrator/);
+  assert.doesNotMatch(html, /IT Systems and Security Manager|IT Manager|Digital Operations Manager/);
+  assert.match(html, /IT Administrator/);
+  assert.match(html, /E-commerce Operations Specialist/);
   assert.match(html, /mailto:paul@paulromeo\.net/);
 });
 
@@ -70,4 +73,17 @@ test('link preview uses the name and title card', () => {
   assert.doesNotMatch(html, /Acronis/i);
   assert.match(html, /TrueNAS/);
   for (const k of ['Cloudflare', 'GitHub', 'phishing triage', 'OSINT', 'Proton Mail', 'Home Assistant', 'Claude Code']) assert.ok(html.includes(k), k);
+});
+
+test('bold layout: hero, at-a-glance row, and Experience first in the chosen order', () => {
+  assert.match(html, /<main id="main" class="page bold">/);
+  assert.match(html, /class="hero"/);
+  assert.match(html, /class="stats"/);
+  const order = [...html.matchAll(/<h2 id="([a-z]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(order, ['experience', 'certifications', 'skills', 'projects', 'education']);
+  const certCount = (html.match(/class="cert-name"/g) || []).length;
+  assert.match(html, new RegExp(`<span class="n">${certCount}</span><span class="k">Certifications</span>`));
+  assert.match(fs.readFileSync(path.join(dist, 'theme.js'), 'utf8'), /IntersectionObserver/);
+  const egg = fs.readFileSync(path.join(dist, '31337', 'index.html'), 'utf8');
+  assert.match(egg, /<main id="main" class="page">/);
 });

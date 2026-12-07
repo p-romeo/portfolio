@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 
 // Content mirrors Paul's base resume. Edit here; nothing else feeds the page.
+// Layout is the Bold design: ink hero, at-a-glance row, then Experience, Certifications, Skills, Projects, Education.
 const L = '/assets/logos/';
 const LOGOS = {
   belmont: { src: L + 'belmont.webp', dark: L + 'belmont-dark.png' },
@@ -20,7 +21,7 @@ const experience = [
     org: 'Belmont Leather Company', where: 'Clifton, NJ', logo: LOGOS.belmont, dates: 'Jan 2021 - Present',
     roles: [
       {
-        title: 'IT Systems and Security Manager', dates: '2025 - Present',
+        title: 'IT and Security Administrator', dates: '2025 - Present',
         bullets: [
           'Administered ESET EDR and ESET PROTECT Cloud across 10 company endpoints, configuring automated threat alerts and reviewing suspicious detections.',
           'Monitored endpoint security through Wazuh SIEM, analyzing centralized logs, reviewing alerts daily, and investigating false positives.',
@@ -29,7 +30,7 @@ const experience = [
         ],
       },
       {
-        title: 'IT Manager', dates: '2023 - 2025',
+        title: 'IT Administrator', dates: '2023 - 2025',
         bullets: [
           'Built out internal infrastructure and resiliency, deploying a 16-device UniFi network serving 28 endpoints and a 10-camera UniFi Protect system with NVR recording.',
           'Deployed a 2 TB TrueNAS storage server with SMB file shares to improve data availability and recovery.',
@@ -37,7 +38,7 @@ const experience = [
         ],
       },
       {
-        title: 'Digital Operations Manager', dates: '2021 - 2023',
+        title: 'E-commerce Operations Specialist', dates: '2021 - 2023',
         bullets: [
           'Launched a BigCommerce site with 200+ products.',
         ],
@@ -88,21 +89,32 @@ const education = { logo: LOGOS.wgu };
 const skills = [
   ['Security tools and operations', 'Wazuh SIEM, ESET EDR, ESET PROTECT Cloud, Nmap, Wireshark, alert triage, incident investigation, endpoint security, phishing triage, abuse reporting, OSINT and domain research'],
   ['Systems and infrastructure', 'Windows, Kali Linux, UniFi, TrueNAS, SMB file shares, VMware, VirtualBox, Cloudflare (DNS, TLS, Workers, security headers), Proton Mail on a custom domain, Home Assistant'],
-  ['Scripting and other tools', 'Python, Bash, Git, GitHub, Claude Code, OpenAI Codex, BigCommerce'],
+  ['Scripting and other tools', 'Python, Bash, Git, GitHub, BigCommerce'],
+  ['AI tools', 'Claude Code, OpenAI Codex, OpenCode, T3 Code, Hermes'],
 ];
 ---
 <Base title="Paul J Romeo | Resume"
-  description="Resume of Paul J Romeo, IT Systems and Security Manager at Belmont Leather Company in Clifton, NJ. B.S. in Cybersecurity and Information Assurance, Western Governors University."
-  path="/">
-  <header class="masthead">
-    <h1>Paul J Romeo</h1>
-    <p class="role">IT Systems and Security Manager, Belmont Leather Company</p>
-    <ul class="contact" aria-label="Contact">
-      <li>Union, NJ</li>
-      <li><a href="mailto:paul@paulromeo.net">paul@paulromeo.net</a></li>
-      <li><a href="https://www.linkedin.com/in/paul-romeo" rel="me noopener">linkedin.com/in/paul-romeo</a></li>
-    </ul>
-  </header>
+  description="Resume of Paul J Romeo, IT and Security Administrator at Belmont Leather Company in Clifton, NJ. B.S. in Cybersecurity and Information Assurance, Western Governors University."
+  path="/"
+  variant="bold">
+  <div class="hero">
+    <span class="signal" aria-hidden="true"></span>
+    <header class="masthead">
+      <h1><span class="w">Paul</span> <span class="w">J</span> <span class="w">Romeo</span></h1>
+      <p class="role">IT and Security Administrator, Belmont Leather Company</p>
+      <ul class="contact" aria-label="Contact">
+        <li>Union, NJ</li>
+        <li><a href="mailto:paul@paulromeo.net">paul@paulromeo.net</a></li>
+        <li><a href="https://www.linkedin.com/in/paul-romeo" rel="me noopener">linkedin.com/in/paul-romeo</a></li>
+      </ul>
+    </header>
+  </div>
+
+  <div class="stats" aria-label="At a glance">
+    <div><span class="n">{certifications.length}</span><span class="k">Certifications</span></div>
+    <div><span class="n">B.S.</span><span class="k">Cybersecurity, WGU</span></div>
+    <div><span class="n">2021</span><span class="k">At Belmont since</span></div>
+  </div>
 
   <section aria-labelledby="experience">
     <h2 id="experience">Experience</h2>
@@ -126,6 +138,26 @@ const skills = [
         ))}
       </article>
     ))}
+  </section>
+
+  <section aria-labelledby="certifications">
+    <h2 id="certifications">Certifications</h2>
+    <ul class="certs">
+      {certifications.map((c) => (
+        <li>
+          <Logo logo={c.logo} small />
+          <span class="cert-name">{c.name}</span>
+          <span class="date">{c.date}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="skills">
+    <h2 id="skills">Skills</h2>
+    <dl class="skills">
+      {skills.map(([group, items]) => <><dt>{group}</dt><dd>{items}</dd></>)}
+    </dl>
   </section>
 
   <section aria-labelledby="projects">
@@ -152,25 +184,5 @@ const skills = [
         </div>
       </div>
     </div>
-  </section>
-
-  <section aria-labelledby="certifications">
-    <h2 id="certifications">Certifications</h2>
-    <ul class="certs">
-      {certifications.map((c) => (
-        <li>
-          <Logo logo={c.logo} small />
-          <span class="cert-name">{c.name}</span>
-          <span class="date">{c.date}</span>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <section aria-labelledby="skills">
-    <h2 id="skills">Skills</h2>
-    <dl class="skills">
-      {skills.map(([group, items]) => <><dt>{group}</dt><dd>{items}</dd></>)}
-    </dl>
   </section>
 </Base>
