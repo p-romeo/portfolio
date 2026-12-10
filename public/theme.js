@@ -26,6 +26,7 @@
 
   function init() {
     reveal();
+    lens();
     var btn = document.querySelector('.theme-toggle');
     if (!btn) return;
     label(btn);
@@ -63,6 +64,26 @@
       });
     }, { rootMargin: '0px 0px -10% 0px' });
     secs.forEach(function (s) { io.observe(s); });
+  }
+
+  // Home page (Bold layout): a glass lens slides to the certification under the pointer or keyboard focus.
+  // Only for a mouse or trackpad; the lens jumps instead of sliding when the visitor asks for less motion.
+  function lens() {
+    var list = document.querySelector('main.bold .certs');
+    if (!list || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    var el = document.createElement('span');
+    el.className = 'lens';
+    el.setAttribute('aria-hidden', 'true');
+    list.appendChild(el);
+    function to(li) {
+      el.style.setProperty('--lens-y', li.offsetTop + 'px');
+      el.style.setProperty('--lens-h', li.offsetHeight + 'px');
+      el.classList.add('on');
+    }
+    list.addEventListener('pointerover', function (e) { var li = e.target.closest('li'); if (li) to(li); });
+    list.addEventListener('pointerleave', function () { el.classList.remove('on'); });
+    list.addEventListener('focusin', function (e) { var li = e.target.closest('li'); if (li) to(li); });
+    list.addEventListener('focusout', function () { el.classList.remove('on'); });
   }
 
   // For anyone who opens the console.
