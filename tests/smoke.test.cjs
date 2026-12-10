@@ -73,6 +73,8 @@ test('link preview uses the name and title card', () => {
   assert.doesNotMatch(html, /Paul J\b|>J<\/span>/);
   assert.match(html, /<title>Paul Romeo \| Resume<\/title>/);
   assert.doesNotMatch(html, /Acronis/i);
+  assert.doesNotMatch(html, /incident/i);
+  assert.doesNotMatch(html, /alerts daily|false positives/);
   assert.match(html, /TrueNAS/);
   for (const k of ['Cloudflare', 'GitHub', 'phishing triage', 'OSINT', 'Proton Mail', 'Home Assistant', 'Claude Code']) assert.ok(html.includes(k), k);
 });
