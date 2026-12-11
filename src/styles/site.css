@@ -15,8 +15,8 @@
   --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--space-12:48px;
   --radius-sm:2px;--radius-md:4px;--radius-lg:8px;
-  --glass-fill:rgba(255,255,255,.72);--glass-fill-strong:rgba(255,255,255,.85);--glass-edge:rgba(255,255,255,.8);--glass-on-ink:rgba(247,247,245,.12);
-  --glass-blur:16px;--glass-blur-strong:24px;--glass-saturate:140%;
+  --glass-edge:rgba(255,255,255,.8);--glass-on-ink:rgba(247,247,245,.12);
+  --glass-blur:16px;--glass-saturate:140%;
 }
 /* Dark tokens apply on screen when the system asks for dark (unless the visitor picked light),
    or when the visitor picked dark with the toggle. Print always uses the light tokens. */
@@ -26,7 +26,7 @@
     --border:#2a2c31;--border-strong:#6b6f78;
     --ink:#f2f2f0;--ink-muted:#a3a6ad;
     --accent:#ff5a67;--on-accent:#1a0508;--accent-tint:#3a1218;
-    --glass-fill:rgba(23,24,27,.72);--glass-fill-strong:rgba(23,24,27,.85);--glass-edge:rgba(255,255,255,.14);--glass-on-ink:rgba(14,15,17,.12);
+    --glass-edge:rgba(255,255,255,.14);--glass-on-ink:rgba(14,15,17,.12);
     color-scheme:dark;
   }
 }
@@ -36,7 +36,7 @@
     --border:#2a2c31;--border-strong:#6b6f78;
     --ink:#f2f2f0;--ink-muted:#a3a6ad;
     --accent:#ff5a67;--on-accent:#1a0508;--accent-tint:#3a1218;
-    --glass-fill:rgba(23,24,27,.72);--glass-fill-strong:rgba(23,24,27,.85);--glass-edge:rgba(255,255,255,.14);--glass-on-ink:rgba(14,15,17,.12);
+    --glass-edge:rgba(255,255,255,.14);--glass-on-ink:rgba(14,15,17,.12);
     color-scheme:dark;
   }
 }
@@ -188,34 +188,28 @@ h3{font-size:16px;line-height:24px;font-weight:600}
   .js.rv-on .bold section{opacity:1;transform:none;transition:none}
 }
 
-/* Liquid glass (home page only): frosted surfaces in four places. The theme toggle is a lens on the
-   ink hero, the at-a-glance row sits on the hero's bottom edge, section titles stay pinned as a bar on
-   small screens, and a lens follows the pointer down the certifications list. Text on glass uses ink
-   only (muted text only on the strong fill). Without backdrop-filter, or when the visitor asks for less
-   transparency, every glass surface falls back to the solid surface color. */
+/* Liquid glass (home page only), kept quiet to match the Bold look: the theme toggle is a frosted lens
+   on the ink hero; on small screens each section title pins to the top as a frosted strip that is
+   invisible at rest and only frosts the text that scrolls under it; with a mouse, a faint lens follows the
+   pointer down the certifications list. Without backdrop-filter, or when the visitor asks for less
+   transparency, the strip falls back to the solid page color. */
 .bold .theme-toggle{background:var(--glass-on-ink);border-color:rgba(247,247,245,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.22);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturate));backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturate))}
-.bold .hero{padding-bottom:calc(var(--space-12) + 40px)}
-.bold .stats{position:relative;z-index:1;margin:-40px 0 0;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--glass-fill-strong);box-shadow:inset 0 1px 0 var(--glass-edge);-webkit-backdrop-filter:blur(var(--glass-blur-strong)) saturate(var(--glass-saturate));backdrop-filter:blur(var(--glass-blur-strong)) saturate(var(--glass-saturate))}
-@media (min-width:720px){.bold .stats{margin:-40px var(--space-6) 0}}
-.bold .stats div,.bold .stats div+div{padding:var(--space-4) var(--space-4) var(--space-6)}
 @media (max-width:899px){
-  .bold section>h2{position:sticky;top:0;z-index:2;margin-left:calc(-1 * var(--space-3));margin-right:calc(-1 * var(--space-3));padding:var(--space-2) var(--space-3);border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--glass-fill);box-shadow:inset 0 1px 0 var(--glass-edge);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturate));backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturate))}
+  .bold section>h2{position:sticky;top:0;z-index:2;margin-left:calc(-1 * var(--space-4));margin-right:calc(-1 * var(--space-4));padding:var(--space-2) var(--space-4);margin-bottom:var(--space-6);background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturate));backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturate))}
 }
 .bold .certs{position:relative}
 .bold .certs li{position:relative;z-index:1}
-.bold .certs .lens{position:absolute;left:calc(-1 * var(--space-3));right:calc(-1 * var(--space-3));top:0;height:var(--lens-h,0);transform:translateY(var(--lens-y,0));opacity:0;pointer-events:none;border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--glass-fill);box-shadow:inset 0 1px 0 var(--glass-edge);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturate));backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturate));transition:transform 220ms cubic-bezier(.2,.7,.2,1),height 220ms cubic-bezier(.2,.7,.2,1),opacity 150ms ease-out}
+.bold .certs .lens{position:absolute;left:calc(-1 * var(--space-3));right:calc(-1 * var(--space-3));top:0;height:var(--lens-h,0);transform:translateY(var(--lens-y,0));opacity:0;pointer-events:none;border-radius:var(--radius-md);background:color-mix(in srgb,var(--ink) 5%,transparent);box-shadow:inset 0 1px 0 var(--glass-edge);transition:transform 220ms cubic-bezier(.2,.7,.2,1),height 220ms cubic-bezier(.2,.7,.2,1),opacity 150ms ease-out}
 .bold .certs .lens.on{opacity:1}
 @media (prefers-reduced-motion:reduce){.bold .certs .lens{transition:opacity 150ms ease-out}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .bold .stats,.bold .certs .lens{background:var(--surface)}
   .bold .theme-toggle{background:transparent}
-  @media (max-width:899px){.bold section>h2{background:var(--surface)}}
+  @media (max-width:899px){.bold section>h2{background:var(--bg)}}
 }
 @media (prefers-reduced-transparency:reduce){
-  .bold .stats,.bold .certs .lens,.bold .theme-toggle,.bold section>h2{-webkit-backdrop-filter:none;backdrop-filter:none}
-  .bold .stats,.bold .certs .lens{background:var(--surface)}
+  .bold .theme-toggle,.bold section>h2{-webkit-backdrop-filter:none;backdrop-filter:none}
   .bold .theme-toggle{background:transparent}
-  @media (max-width:899px){.bold section>h2{background:var(--surface)}}
+  @media (max-width:899px){.bold section>h2{background:var(--bg)}}
 }
 
 /* Print: one clean light copy */

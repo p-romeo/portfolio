@@ -92,10 +92,10 @@ test('bold layout: hero, at-a-glance row, and Experience first in the chosen ord
   assert.match(egg, /<main id="main" class="page">/);
 });
 
-test('liquid glass: tokens, fallbacks for no blur, less transparency and print, and the cert lens script', () => {
+test('liquid glass: tokens, fallbacks for no blur and less transparency, and the cert lens script', () => {
   const css = fs.readdirSync(path.join(dist, '_astro')).filter((f) => f.endsWith('.css'))
     .map((f) => fs.readFileSync(path.join(dist, '_astro', f), 'utf8')).join('');
-  for (const t of ['--glass-fill', '--glass-fill-strong', '--glass-edge', '--glass-on-ink', '--glass-blur', 'backdrop-filter']) assert.ok(css.includes(t), t);
+  for (const t of ['--glass-edge', '--glass-on-ink', '--glass-blur', 'backdrop-filter']) assert.ok(css.includes(t), t);
   assert.match(css, /@supports not/);
   assert.match(css, /prefers-reduced-transparency/);
   const js = fs.readFileSync(path.join(dist, 'theme.js'), 'utf8');
