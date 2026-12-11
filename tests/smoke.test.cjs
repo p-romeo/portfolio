@@ -91,3 +91,14 @@ test('bold layout: hero, at-a-glance row, and Experience first in the chosen ord
   const egg = fs.readFileSync(path.join(dist, '31337', 'index.html'), 'utf8');
   assert.match(egg, /<main id="main" class="page">/);
 });
+
+test('liquid glass: tokens, fallbacks for no blur and less transparency, and the cert lens script', () => {
+  const css = fs.readdirSync(path.join(dist, '_astro')).filter((f) => f.endsWith('.css'))
+    .map((f) => fs.readFileSync(path.join(dist, '_astro', f), 'utf8')).join('');
+  for (const t of ['--glass-edge', '--glass-on-ink', '--glass-blur', 'backdrop-filter']) assert.ok(css.includes(t), t);
+  assert.match(css, /@supports not/);
+  assert.match(css, /prefers-reduced-transparency/);
+  const js = fs.readFileSync(path.join(dist, 'theme.js'), 'utf8');
+  assert.match(js, /className = 'lens'/);
+  assert.match(js, /pointer: fine/);
+});
