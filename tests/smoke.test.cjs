@@ -75,6 +75,7 @@ test('link preview uses the name and title card', () => {
   assert.doesNotMatch(html, /Acronis/i);
   assert.doesNotMatch(html, /incident/i);
   assert.doesNotMatch(html, /alerts daily|false positives/);
+  assert.equal((html.match(/Wazuh/g) || []).length, 1, 'Wazuh only in the capstone');
   assert.match(html, /TrueNAS/);
   for (const k of ['Cloudflare', 'GitHub', 'phishing triage', 'OSINT', 'Proton Mail', 'Home Assistant', 'Claude Code']) assert.ok(html.includes(k), k);
 });
