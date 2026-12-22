@@ -84,7 +84,7 @@ test('bold layout: hero, at-a-glance row, and Experience first in the chosen ord
   assert.match(html, /<main id="main" class="page bold">/);
   assert.match(html, /class="hero"/);
   assert.match(html, /class="stats"/);
-  const order = [...html.matchAll(/<h2 id="([a-z]+)"/g)].map((m) => m[1]);
+  const order = [...html.matchAll(/<section id="([a-z]+)"/g)].map((m) => m[1]);
   assert.deepEqual(order, ['experience', 'certifications', 'skills', 'projects', 'education']);
   const certCount = (html.match(/class="cert-name"/g) || []).length;
   assert.match(html, new RegExp(`<span class="n">${certCount}</span><span class="k">Certifications</span>`));
@@ -93,19 +93,38 @@ test('bold layout: hero, at-a-glance row, and Experience first in the chosen ord
   assert.match(egg, /<main id="main" class="page">/);
 });
 
-test('liquid glass: tokens, fallbacks for no blur and less transparency, and the cert lens script', () => {
+test('liquid glass: tokens, and fallbacks for no blur and less transparency', () => {
   const css = fs.readdirSync(path.join(dist, '_astro')).filter((f) => f.endsWith('.css'))
     .map((f) => fs.readFileSync(path.join(dist, '_astro', f), 'utf8')).join('');
-  for (const t of ['--glass-edge', '--glass-on-ink', '--glass-blur', 'backdrop-filter']) assert.ok(css.includes(t), t);
+  for (const t of ['--glass-on-ink', '--glass-blur', 'backdrop-filter']) assert.ok(css.includes(t), t);
   assert.match(css, /@supports not/);
   assert.match(css, /prefers-reduced-transparency/);
+});
+
+test('section nav lists every section in page order, and the print button is wired up', () => {
+  const nav = html.match(/<nav class="sections"[\s\S]*?<\/nav>/)[0];
+  const targets = [...nav.matchAll(/href="#([a-z]+)"/g)].map((m) => m[1]);
+  const sections = [...html.matchAll(/<section id="([a-z]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(targets, sections);
+  assert.match(nav, /<button class="print-btn" type="button">Print<\/button>/);
+  assert.match(fs.readFileSync(path.join(dist, 'theme.js'), 'utf8'), /window\.print\(\)/);
+});
+
+test('certification rows are plain text: no hover effect that looks like a link', () => {
+  const css = fs.readdirSync(path.join(dist, '_astro')).filter((f) => f.endsWith('.css'))
+    .map((f) => fs.readFileSync(path.join(dist, '_astro', f), 'utf8')).join('');
+  assert.doesNotMatch(css, /\.certs[^{]*:hover|\.lens/);
+  assert.doesNotMatch(fs.readFileSync(path.join(dist, 'theme.js'), 'utf8'), /lens/);
+});
+
+test('theme toggle skips the circle wash when the visitor asks for less motion', () => {
   const js = fs.readFileSync(path.join(dist, 'theme.js'), 'utf8');
-  assert.match(js, /className = 'lens'/);
-  assert.match(js, /pointer: fine/);
+  assert.match(js, /prefers-reduced-motion: reduce/);
+  assert.match(js, /if \(!document\.startViewTransition \|\| still\) \{ apply\(next, btn\); return; \}/);
 });
 
 test('projects: capstone first, then each app with its live address', () => {
-  const section = html.match(/<h2 id="projects"[\s\S]*?<\/section>/)[0];
+  const section = html.match(/<section id="projects"[\s\S]*?<\/section>/)[0];
   const titles = [...section.matchAll(/<h3[^>]*>([^<]+)</g)].map((m) => m[1]);
   assert.deepEqual(titles, ['Cybersecurity Capstone', 'Trainboard', 'Stillframe']);
   const links = [...section.matchAll(/<a href="([^"]+)"/g)].map((m) => m[1]);
