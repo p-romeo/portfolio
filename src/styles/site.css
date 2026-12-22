@@ -184,7 +184,7 @@ h3{font-size:16px;line-height:24px;font-weight:600}
   .bold .stats div+div{padding-left:var(--space-2)}
   .bold .stats .k{font-family:var(--sans);letter-spacing:0;text-transform:none}
 }
-@media (max-width:359px){.bold .stats .n{font-size:36px}}
+@media (max-width:359px){.bold .stats .n{font-size:32px}}
 .bold section{padding-top:var(--space-12)}
 .bold section+section{margin-top:var(--space-12)}
 .bold h2{font-family:var(--sans);text-transform:none;letter-spacing:-.02em;font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:600;color:var(--ink);margin-bottom:var(--space-8)}
