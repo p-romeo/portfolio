@@ -66,6 +66,20 @@ const projects = [
       'Outlined installation steps, budget, timeline, regulatory requirements, and personnel needs for the proposed security deployment.',
     ],
   },
+  {
+    title: 'Trainboard', where: 'live train tracker', dates: 'Dec 2026', link: 'trainboard.paulromeo.net',
+    bullets: [
+      'Maps running Amtrak, VIA Rail, and Brightline trains and shows how late each one is, using live data from Amtraker.',
+      'Opens any train to its next stop, estimated arrival times, and route on the map. Hosted on Cloudflare Workers.',
+    ],
+  },
+  {
+    title: 'Stillframe', where: 'film timeline', dates: 'Sep 2026', link: 'stillframe.paulromeo.net',
+    bullets: [
+      "Plays an actor's film career as an animated timeline, with each film's year, role, and poster where available.",
+      'Searches Wikipedia for a performer and builds the timeline on request. Hosted on Cloudflare Workers.',
+    ],
+  },
 ];
 
 const comptia = LOGOS.comptia;
@@ -166,6 +180,7 @@ const skills = [
           <h3>{p.title}<span class="where">, {p.where}</span></h3>
           <span class="date">{p.dates}</span>
         </div>
+        {p.link && <p class="visit"><a href={`https://${p.link}`}>{p.link}</a></p>}
         <ul class="bullets">{p.bullets.map((b) => <li>{b}</li>)}</ul>
       </article>
     ))}
