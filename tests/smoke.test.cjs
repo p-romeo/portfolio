@@ -59,9 +59,23 @@ test('open port easter egg: only a console hint, hidden page, not in robots or s
   for (const f of maps) assert.doesNotMatch(fs.readFileSync(path.join(dist, f), 'utf8'), /31337/);
 });
 
-test('no resume download files are served', () => {
+// The PDF is the page's own print layout, saved from a browser. After any wording change:
+// 1. npm test (this one fails), then serve dist/ and print the home page to PDF: Letter, default margins, no headers or footers.
+// 2. Save it as public/Paul-Romeo-Resume.pdf. It has to be one page.
+// 3. Put the new hash from the failure message in PDF_TEXT_HASH.
+const PDF_TEXT_HASH = '074f512bee6eddeb';
+
+test('resume PDF: the only download, one page, and made from the current wording', () => {
   const served = fs.readdirSync(dist).filter((f) => /\.(pdf|docx)$/i.test(f));
-  assert.deepEqual(served, []);
+  assert.deepEqual(served, ['Paul-Romeo-Resume.pdf']);
+  assert.match(html, /<a href="\/Paul-Romeo-Resume\.pdf" download>Download PDF<\/a>/);
+  const pdf = fs.readFileSync(path.join(dist, served[0]), 'latin1');
+  assert.equal((pdf.match(/\/Type\s*\/Page\b/g) || []).length, 1, 'the resume PDF must be one page');
+  const text = html.match(/<main[\s\S]*<\/main>/)[0]
+    .replace(/<nav[\s\S]*?<\/nav>|<div class="stats"[\s\S]*?(?=<section)/g, '')
+    .replace(/<[^>]+>|\s+/g, '').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
+  const hash = require('node:crypto').createHash('sha256').update(text).digest('hex').slice(0, 16);
+  assert.equal(hash, PDF_TEXT_HASH, 'page wording changed: make a new resume PDF (steps above this test)');
 });
 
 test('link preview uses the name and title card', () => {
