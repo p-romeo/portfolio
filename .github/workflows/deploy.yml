@@ -25,7 +25,6 @@ jobs:
           cache: npm
       - name: Build site (Astro)
         run: |
-          # The site offers no resume download, so no PDF or Word file is copied into public/.
           npm ci
           npx astro build
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
