@@ -103,3 +103,12 @@ test('liquid glass: tokens, fallbacks for no blur and less transparency, and the
   assert.match(js, /className = 'lens'/);
   assert.match(js, /pointer: fine/);
 });
+
+test('projects: capstone first, then each app with its live address', () => {
+  const section = html.match(/<h2 id="projects"[\s\S]*?<\/section>/)[0];
+  const titles = [...section.matchAll(/<h3[^>]*>([^<]+)</g)].map((m) => m[1]);
+  assert.deepEqual(titles, ['Cybersecurity Capstone', 'Trainboard', 'Stillframe']);
+  const links = [...section.matchAll(/<a href="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(links, ['https://trainboard.paulromeo.net', 'https://stillframe.paulromeo.net']);
+  assert.doesNotMatch(section, /github\.com/);
+});

@@ -99,6 +99,9 @@ h3{font-size:16px;line-height:24px;font-weight:600}
 .bullets li+li{margin-top:var(--space-2)}
 .bullets li::before{content:"";position:absolute;left:0;top:11px;width:6px;height:1px;background:var(--ink-muted)}
 
+/* Projects: the live address under the title */
+.visit{font-family:var(--mono);font-size:14px;line-height:22px}
+
 /* Certifications */
 .certs li{display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);padding:var(--space-2) 0;border-bottom:1px solid var(--border)}
 .certs li:first-child{border-top:1px solid var(--border)}
