@@ -63,7 +63,7 @@ test('open port easter egg: only a console hint, hidden page, not in robots or s
 // 1. npm test (this one fails), then serve dist/ and print the home page to PDF: Letter, default margins, no headers or footers.
 // 2. Save it as public/Paul-Romeo-Resume.pdf. It has to be one page.
 // 3. Put the new hash from the failure message in PDF_TEXT_HASH.
-const PDF_TEXT_HASH = '074f512bee6eddeb';
+const PDF_TEXT_HASH = 'd351a3c1658cc326';
 
 test('resume PDF: the only download, one page, and made from the current wording', () => {
   const served = fs.readdirSync(dist).filter((f) => /\.(pdf|docx)$/i.test(f));
