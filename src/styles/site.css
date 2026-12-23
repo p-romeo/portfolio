@@ -126,6 +126,17 @@ h3{font-size:16px;line-height:24px;font-weight:600}
 @media (min-width:720px){.head~.role-block{padding-left:88px}}
 .certs li{justify-content:flex-start}
 .cert-name{flex:1;min-width:0}
+/* Certifications with a public verification page: the whole row is the link, marked by the
+   underline and arrow. Rows without one stay plain. Screen only, so print is unchanged. */
+@media screen{
+  .certs li{position:relative}
+  .certs a{color:inherit;text-decoration-color:var(--border-strong)}
+  .certs a::before{content:"";position:absolute;inset:0}
+  .certs a::after{content:"";content:"" / "(opens the verification page in a new tab)";display:inline-block;width:8px;height:8px;margin-left:var(--space-2);vertical-align:1px;border:solid var(--ink-muted);border-width:1.5px 1.5px 0 0;background:linear-gradient(to bottom right,transparent 44%,var(--ink-muted) 44% 56%,transparent 56%)}
+  .certs a:hover{color:var(--accent);text-decoration-color:currentColor}
+  .certs a:focus-visible{outline:none}
+  .certs a:focus-visible::before{outline:2px solid var(--focus);outline-offset:2px;border-radius:var(--radius-sm)}
+}
 
 /* Skills */
 .skills{display:grid;gap:var(--space-4)}
