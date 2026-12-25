@@ -83,16 +83,18 @@ const projects = [
 ];
 
 const comptia = LOGOS.comptia;
+// verify: the issuer's own public page for this certification. Leave it out when there is only a lookup form.
+const comptiaVerify = 'https://cp.certmetrics.com/CompTIA/en/public/verify/credential/';
 const certifications = [
   { name: 'ISC2 SSCP', date: 'Nov 2026', logo: LOGOS.isc2 },
-  { name: 'CompTIA PenTest+ (PT0-003)', date: 'Apr 2026', logo: comptia },
-  { name: 'LPI Linux Essentials', date: 'Aug 2025', logo: LOGOS.lpi },
-  { name: 'CompTIA CySA+', date: 'Aug 2025', logo: comptia },
-  { name: 'CompTIA Project+', date: 'Jul 2025', logo: comptia },
+  { name: 'CompTIA PenTest+ (PT0-003)', date: 'Apr 2026', logo: comptia, verify: comptiaVerify + 'e3a26d1b0a1944db8e569cfa0ce20432' },
+  { name: 'LPI Linux Essentials', date: 'Aug 2025', logo: LOGOS.lpi, verify: 'https://lpi.org/v/LPI000661841/grcznusuq7' },
+  { name: 'CompTIA CySA+', date: 'Aug 2025', logo: comptia, verify: comptiaVerify + 'RWEXWLLS9NRE5JE2' },
+  { name: 'CompTIA Project+', date: 'Jul 2025', logo: comptia, verify: comptiaVerify + 'K1MYZLGS02V415QJ' },
   { name: 'ITIL v4 Foundation', date: 'Dec 2024', logo: LOGOS.peoplecert },
-  { name: 'CompTIA Security+', date: 'Jul 2024', logo: comptia },
-  { name: 'CompTIA Network+', date: 'Jun 2024', logo: comptia },
-  { name: 'CompTIA A+', date: 'Jun 2024', logo: comptia },
+  { name: 'CompTIA Security+', date: 'Jul 2024', logo: comptia, verify: comptiaVerify + '2SY3TK06GJ44Q4WQ' },
+  { name: 'CompTIA Network+', date: 'Jun 2024', logo: comptia, verify: comptiaVerify + 'N0BPXTXZFFV4QM3T' },
+  { name: 'CompTIA A+', date: 'Apr 2024', logo: comptia, verify: comptiaVerify + 'G33N7H5ZJERE1F5W' },
   { name: 'Google Cybersecurity Professional Certification', date: 'Jan 2024', logo: LOGOS.google },
 ];
 
@@ -170,7 +172,7 @@ const skills = [
       {certifications.map((c) => (
         <li>
           <Logo logo={c.logo} small />
-          <span class="cert-name">{c.name}</span>
+          <span class="cert-name">{c.verify ? <a href={c.verify} target="_blank" rel="noopener noreferrer">{c.name}</a> : c.name}</span>
           <span class="date">{c.date}</span>
         </li>
       ))}
