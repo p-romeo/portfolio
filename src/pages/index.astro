@@ -85,8 +85,9 @@ const projects = [
 const comptia = LOGOS.comptia;
 // verify: the issuer's own public page for this certification. Leave it out when there is only a lookup form.
 const comptiaVerify = 'https://cp.certmetrics.com/CompTIA/en/public/verify/credential/';
+const credlyVerify = 'https://www.credly.com/badges/';
 const certifications = [
-  { name: 'ISC2 SSCP', date: 'Nov 2026', logo: LOGOS.isc2 },
+  { name: 'ISC2 SSCP', date: 'Nov 2026', logo: LOGOS.isc2, verify: credlyVerify + '8c9867e6-4b22-43f1-82d0-8cf6701eb7d2' },
   { name: 'CompTIA PenTest+ (PT0-003)', date: 'Apr 2026', logo: comptia, verify: comptiaVerify + 'e3a26d1b0a1944db8e569cfa0ce20432' },
   { name: 'LPI Linux Essentials', date: 'Aug 2025', logo: LOGOS.lpi, verify: 'https://lpi.org/v/LPI000661841/grcznusuq7' },
   { name: 'CompTIA CySA+', date: 'Aug 2025', logo: comptia, verify: comptiaVerify + 'RWEXWLLS9NRE5JE2' },
@@ -95,7 +96,7 @@ const certifications = [
   { name: 'CompTIA Security+', date: 'Jul 2024', logo: comptia, verify: comptiaVerify + '2SY3TK06GJ44Q4WQ' },
   { name: 'CompTIA Network+', date: 'Jun 2024', logo: comptia, verify: comptiaVerify + 'N0BPXTXZFFV4QM3T' },
   { name: 'CompTIA A+', date: 'Apr 2024', logo: comptia, verify: comptiaVerify + 'G33N7H5ZJERE1F5W' },
-  { name: 'Google Cybersecurity Professional Certification', date: 'Jan 2024', logo: LOGOS.google },
+  { name: 'Google Cybersecurity Professional Certification', date: 'Jan 2024', logo: LOGOS.google, verify: credlyVerify + '070a7636-66ec-4231-b38d-3c6a547f23e1' },
 ];
 
 const education = { logo: LOGOS.wgu };

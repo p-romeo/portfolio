@@ -124,15 +124,15 @@ test('section nav lists every section in page order, and the print button is wir
   assert.match(fs.readFileSync(path.join(dist, 'theme.js'), 'utf8'), /window\.print\(\)/);
 });
 
-test('certifications: seven link to the issuer page in a new tab, the rest are plain text', () => {
+test('certifications: nine link to the issuer page in a new tab, the rest are plain text', () => {
   const section = html.match(/<section id="certifications"[\s\S]*?<\/section>/)[0];
   const rows = [...section.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map((m) => m[1]);
   const linked = rows.filter((r) => r.includes('<a '));
-  assert.equal(linked.length, 7);
+  assert.equal(linked.length, 9);
   const hrefs = linked.map((r) => r.match(/<a href="([^"]+)" target="_blank" rel="noopener noreferrer"/)[1]);
-  assert.equal(new Set(hrefs).size, 7);
-  for (const h of hrefs) assert.match(h, /^https:\/\/(cp\.certmetrics\.com\/CompTIA\/en\/public\/verify\/credential|lpi\.org\/v)\/\w+/);
-  for (const r of rows.filter((x) => !x.includes('<a '))) assert.match(r, /SSCP|ITIL|Google/);
+  assert.equal(new Set(hrefs).size, 9);
+  for (const h of hrefs) assert.match(h, /^https:\/\/(cp\.certmetrics\.com\/CompTIA\/en\/public\/verify\/credential|lpi\.org\/v|www\.credly\.com\/badges)\/\w+/);
+  for (const r of rows.filter((x) => !x.includes('<a '))) assert.match(r, /ITIL/);
 });
 
 test('theme toggle skips the circle wash when the visitor asks for less motion', () => {
