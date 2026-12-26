@@ -89,7 +89,7 @@ h2{font-family:var(--mono);font-size:12px;line-height:16px;font-weight:500;lette
 .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 var(--space-4)}
 h3{font-size:16px;line-height:24px;font-weight:600}
 .where{color:var(--ink-muted);font-weight:400}
-.date{font-family:var(--mono);font-size:14px;line-height:22px;color:var(--ink-muted);white-space:nowrap}
+.date{font-family:var(--mono);font-size:14px;line-height:22px;font-variant-numeric:tabular-nums;color:var(--ink-muted);white-space:nowrap}
 
 .role-block{margin-top:var(--space-6)}
 .entry>.row+.role-block{margin-top:var(--space-3)}
@@ -132,7 +132,7 @@ h3{font-size:16px;line-height:24px;font-weight:600}
   .certs li{position:relative}
   .certs a{color:inherit;text-decoration-color:var(--border-strong)}
   .certs a::before{content:"";position:absolute;inset:0}
-  .certs a::after{content:"";content:"" / "(opens the verification page in a new tab)";display:inline-block;width:8px;height:8px;margin-left:var(--space-2);vertical-align:1px;border:solid var(--ink-muted);border-width:1.5px 1.5px 0 0;background:linear-gradient(to bottom right,transparent 44%,var(--ink-muted) 44% 56%,transparent 56%)}
+  .certs a::after{content:"" / "(opens the verification page in a new tab)";display:inline-block;width:8px;height:8px;margin-left:var(--space-2);vertical-align:1px;border:solid var(--ink-muted);border-width:1.5px 1.5px 0 0;background:linear-gradient(to bottom right,transparent 44%,var(--ink-muted) 44% 56%,transparent 56%)}
   .certs a:hover{color:var(--accent);text-decoration-color:currentColor}
   .certs a:focus-visible{outline:none}
   .certs a:focus-visible::before{outline:2px solid var(--focus);outline-offset:2px;border-radius:var(--radius-sm)}
@@ -188,7 +188,7 @@ h3{font-size:16px;line-height:24px;font-weight:600}
 .bold .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--border);margin-top:var(--space-8)}
 .bold .stats div{padding:var(--space-4) 0 var(--space-6)}
 .bold .stats div+div{padding-left:var(--space-4);border-left:1px solid var(--border)}
-.bold .stats .n{display:block;font-size:clamp(40px,7vw,72px);line-height:1;font-weight:600;letter-spacing:-.03em}
+.bold .stats .n{display:block;font-size:clamp(40px,7vw,72px);line-height:1;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .bold .stats .k{display:block;margin-top:var(--space-2);font-family:var(--mono);font-size:14px;line-height:20px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-muted)}
 @media (max-width:719px){
   .bold .stats{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr)}
