@@ -67,6 +67,15 @@ const projects = [
     ],
   },
   {
+    // webOnly: hidden in the print layout, so the PDF stays one page.
+    title: 'Belmont Prep', where: 'internal tool built with OpenAI Codex', dates: 'Dec 2026', webOnly: true,
+    bullets: [
+      'Built an app that pulls Amazon sales and inventory daily and calculates which products to restock and how many to send.',
+      'Developed a packing system that syncs the box queue across two tablets and sends labels to the printer.',
+      'Secured the app with Cloudflare Access, passkeys, and one-time tablet pairing, with Amazon API credentials kept in a separate service.',
+    ],
+  },
+  {
     title: 'Trainboard', where: 'live train tracker', dates: 'Dec 2026', link: 'trainboard.paulromeo.net',
     bullets: [
       'Maps running Amtrak, VIA Rail, and Brightline trains and shows how late each one is, using live data from Amtraker.',
@@ -196,7 +205,7 @@ const skills = [
   <section id="projects" aria-labelledby="projects-title">
     <h2 id="projects-title">Projects</h2>
     {projects.map((p) => (
-      <article class="entry">
+      <article class:list={['entry', p.webOnly && 'web-only']}>
         <div class="row">
           <h3>{p.title}<span class="where">, {p.where}</span></h3>
           <span class="date">{p.dates}</span>

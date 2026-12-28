@@ -247,6 +247,7 @@ h3{font-size:16px;line-height:24px;font-weight:600}
   .page,.page.bold{max-width:none;padding:0}
   .skip-link,.theme-toggle,.bold .sections,.bold .signal,.bold .stats,.logo{display:none!important}
   h2,h3{break-after:avoid}
+  .web-only{display:none}
   .bold .hero{margin:0;padding:0;background:none;color:var(--ink)}
   .bold .hero .masthead{display:grid;grid-template-columns:1fr auto;align-items:baseline}
   .bold .hero .masthead h1{max-width:none;font-size:20pt;line-height:1.1;letter-spacing:-.02em}
