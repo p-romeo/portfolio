@@ -100,7 +100,7 @@ h3{font-size:16px;line-height:24px;font-weight:600}
 .bullets li::before{content:"";position:absolute;left:0;top:11px;width:6px;height:1px;background:var(--ink-muted)}
 
 /* Projects: the live address under the title */
-.visit{font-family:var(--mono);font-size:14px;line-height:22px}
+.visit{font-family:var(--mono);font-size:14px;line-height:22px;overflow-wrap:anywhere}
 
 /* Certifications */
 .certs li{display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);padding:var(--space-2) 0;border-bottom:1px solid var(--border)}
@@ -242,7 +242,7 @@ h3{font-size:16px;line-height:24px;font-weight:600}
 @media print{
   :root{--bg:#ffffff;--surface:#ffffff;--ink:#000000;--ink-muted:#3a3b3e;--border:#c8c8c3;--accent:#000000}
   @page{margin:10mm 12mm}
-  body{font-size:9.5pt;line-height:1.3}
+  body{font-size:9.5pt;line-height:1.26}
   a{text-decoration:none}
   .page,.page.bold{max-width:none;padding:0}
   .skip-link,.theme-toggle,.bold .sections,.bold .signal,.bold .stats,.logo{display:none!important}
@@ -257,7 +257,7 @@ h3{font-size:16px;line-height:24px;font-weight:600}
   .bold section{display:block;padding-top:5px;opacity:1!important;transform:none!important}
   .bold section+section{margin-top:6px}
   .bold section>h2{position:static;margin:0 0 3px;padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;font-size:10.5pt;line-height:1.3;letter-spacing:0}
-  .bold .entry+.entry{margin-top:8px}
+  .bold .entry+.entry{margin-top:6px}
   .bold .role-block{margin-top:4px;padding-left:0}
   .bold .head+.role-block{margin-top:1px}
   .bold .entry h3,.bold .role-title,.bold .skills dt{font-size:inherit;line-height:inherit}
@@ -268,7 +268,7 @@ h3{font-size:16px;line-height:24px;font-weight:600}
   .bullets li{padding-left:10px}
   .bullets li+li{margin-top:1px}
   .bullets li::before{top:.65em;width:4px}
-  .visit{margin:-1.3em 0 0 184px;font-family:var(--sans);font-size:inherit;line-height:inherit}
+  .visit{margin:-1.26em 0 0 200px;font-family:var(--sans);font-size:inherit;line-height:inherit}
   .bold .certs{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--space-6)}
   .bold .certs li,.bold .certs li:first-child{padding:0;border:0}
   .bold .skills{grid-template-columns:172px 1fr;gap:1px var(--space-3)}

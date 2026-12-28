@@ -63,7 +63,7 @@ test('open port easter egg: only a console hint, hidden page, not in robots or s
 // 1. npm test (this one fails), then serve dist/ and print the home page to PDF: Letter, default margins, no headers or footers.
 // 2. Save it as public/Paul-Romeo-Resume.pdf. It has to be one page.
 // 3. Put the new hash from the failure message in PDF_TEXT_HASH.
-const PDF_TEXT_HASH = 'd351a3c1658cc326';
+const PDF_TEXT_HASH = '26296b8cda57c6bd';
 
 test('resume PDF: the only download, one page, and made from the current wording', () => {
   const served = fs.readdirSync(dist).filter((f) => /\.(pdf|docx)$/i.test(f));
@@ -141,11 +141,10 @@ test('theme toggle skips the circle wash when the visitor asks for less motion',
   assert.match(js, /if \(!document\.startViewTransition \|\| still\) \{ apply\(next, btn\); return; \}/);
 });
 
-test('projects: capstone first, then each app with its live address', () => {
+test('projects: capstone first, then each app with its live address, then the Darkline change', () => {
   const section = html.match(/<section id="projects"[\s\S]*?<\/section>/)[0];
   const titles = [...section.matchAll(/<h3[^>]*>([^<]+)</g)].map((m) => m[1]);
-  assert.deepEqual(titles, ['Cybersecurity Capstone', 'Trainboard', 'Stillframe']);
+  assert.deepEqual(titles, ['Cybersecurity Capstone', 'Trainboard', 'Stillframe', 'Darkline']);
   const links = [...section.matchAll(/<a href="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(links, ['https://trainboard.paulromeo.net', 'https://stillframe.paulromeo.net']);
-  assert.doesNotMatch(section, /github\.com/);
+  assert.deepEqual(links, ['https://trainboard.paulromeo.net', 'https://stillframe.paulromeo.net', 'https://github.com/anomalyco/darkline/pull/1003']);
 });
