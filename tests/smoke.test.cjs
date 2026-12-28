@@ -72,7 +72,7 @@ test('resume PDF: the only download, one page, and made from the current wording
   const pdf = fs.readFileSync(path.join(dist, served[0]), 'latin1');
   assert.equal((pdf.match(/\/Type\s*\/Page\b/g) || []).length, 1, 'the resume PDF must be one page');
   const text = html.match(/<main[\s\S]*<\/main>/)[0]
-    .replace(/<nav[\s\S]*?<\/nav>|<div class="stats"[\s\S]*?(?=<section)/g, '')
+    .replace(/<nav[\s\S]*?<\/nav>|<div class="stats"[\s\S]*?(?=<section)|<article class="entry web-only"[\s\S]*?<\/article>/g, '')
     .replace(/<[^>]+>|\s+/g, '').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
   const hash = require('node:crypto').createHash('sha256').update(text).digest('hex').slice(0, 16);
   assert.equal(hash, PDF_TEXT_HASH, 'page wording changed: make a new resume PDF (steps above this test)');
@@ -141,10 +141,20 @@ test('theme toggle skips the circle wash when the visitor asks for less motion',
   assert.match(js, /if \(!document\.startViewTransition \|\| still\) \{ apply\(next, btn\); return; \}/);
 });
 
-test('projects: capstone first, then each app with its live address, then the Darkline change', () => {
+test('projects: capstone first, then Belmont Prep with no link, each app with its live address, then the Darkline change', () => {
   const section = html.match(/<section id="projects"[\s\S]*?<\/section>/)[0];
   const titles = [...section.matchAll(/<h3[^>]*>([^<]+)</g)].map((m) => m[1]);
-  assert.deepEqual(titles, ['Cybersecurity Capstone', 'Trainboard', 'Stillframe', 'Darkline']);
+  assert.deepEqual(titles, ['Cybersecurity Capstone', 'Belmont Prep', 'Trainboard', 'Stillframe', 'Darkline']);
   const links = [...section.matchAll(/<a href="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(links, ['https://trainboard.paulromeo.net', 'https://stillframe.paulromeo.net', 'https://github.com/anomalyco/darkline/pull/1003']);
+});
+
+test('Belmont Prep is on the web page only: hidden in print, no link', () => {
+  const entries = [...html.matchAll(/<article class="entry web-only"[^>]*>[\s\S]*?<\/article>/g)].map((m) => m[0]);
+  assert.equal(entries.length, 1);
+  assert.match(entries[0], /Belmont Prep/);
+  assert.doesNotMatch(entries[0], /<a |https?:/i);
+  const css = fs.readdirSync(path.join(dist, '_astro')).filter((f) => f.endsWith('.css'))
+    .map((f) => fs.readFileSync(path.join(dist, '_astro', f), 'utf8')).join('');
+  assert.match(css.slice(css.lastIndexOf('@media print')), /\.web-only\{display:none/);
 });
