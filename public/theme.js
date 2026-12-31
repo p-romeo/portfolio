@@ -26,8 +26,6 @@
 
   function init() {
     reveal();
-    var print = document.querySelector('.print-btn');
-    if (print) print.addEventListener('click', function () { window.print(); });
     var btn = document.querySelector('.theme-toggle');
     if (!btn) return;
     label(btn);
