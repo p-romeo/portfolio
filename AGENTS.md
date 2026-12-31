@@ -3,16 +3,24 @@
 Instructions for AI agents working in this repo.
 
 ## What this is
-Static portfolio: `build.py` (stdlib-only Python) renders `content/*.md` into `site/`. GitHub Pages deploys on push to main. Live at https://paulromeo.net.
+
+Static portfolio built with **Astro 7**. Resume content lives in `src/pages/index.astro`; the hidden easter egg is `src/pages/31337.astro`. GitHub Pages deploys `dist/` on push to `main`. Live at https://paulromeo.net.
+
+Edge extras (Link headers, status API, RFC 9727 catalog) live in `link-headers-worker/` and deploy separately on Cloudflare Workers.
 
 ## Rules
-1. **Edit content, not code.** Section text lives in `content/`; project cards in `content/projects/*.md` (front matter: title, tag, link, site, weight, hidden). Only touch `build.py` for layout/engine changes.
-2. **Verify claims before writing them.** Cert dates/IDs, repo existence (`gh repo view`), live-site URLs (`curl` status), release versions. Paul self-audits; a sourced number or nothing.
-3. **Deploy = push to main** (GitHub Actions builds). After push, verify https://paulromeo.net/ and https://paulromeo.net/projects/ return 200 and spot-check the changed content is served.
-4. **Never commit secrets.** No keys anywhere in this repo.
-5. **Code style: ponytail (full).** Minimal change that works — stdlib before dependencies, shortest diff, no speculative abstraction. `build.py` stays stdlib-only by design; do not add packages.
-6. **Don't break:** the fixed-width `.xp-logo` layout invariant, mobile nav wrap at ≤720px, the interaction layer's `prefers-reduced-motion` respect, and the `llms.txt`/`sitemap.xml` generation (they must reflect actual pages).
 
-## Skills to load before working here
-- `ponytail` — minimal-code ruleset, mode **full**. Every code task.
-- `portfolio-site-ops` — architecture, logo gotchas (WebP-with-.png-extension), layout invariants.
+1. **Edit content in `src/pages/index.astro`** for resume text. Layout and global styles: `src/layouts/Base.astro`, `src/styles/site.css`, `public/theme.js`. Only add dependencies when clearly needed; the site is intentionally small.
+2. **Verify claims before writing them.** Cert dates/IDs, repo existence, live-site URLs. A sourced number or nothing.
+3. **Deploy = push to `main`** (`.github/workflows/deploy.yml` runs `npm test` and publishes `dist/`). After deploy, spot-check https://paulromeo.net/.
+4. **Never commit secrets.** No keys anywhere in this repo.
+5. **Code style: minimal diff.** Shortest change that works. No speculative abstraction or dead helpers.
+6. **Don't break:** CSP (single external script `theme.js`, self-hosted fonts, no inline styles), the Bold layout + `prefers-reduced-motion` / reduced-transparency fallbacks, logo dark-mode swapping via `Logo.astro`, `llms.txt` and sitemap generation, and the `/31337` easter egg contract enforced in `tests/smoke.test.cjs`.
+
+## Checks
+
+```bash
+npm test    # astro build + smoke tests in tests/smoke.test.cjs
+```
+
+After resume wording changes, regenerate `public/Paul-Romeo-Resume.pdf` (see comment above `PDF_TEXT_HASH` in the smoke test).

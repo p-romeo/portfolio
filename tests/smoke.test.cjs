@@ -46,6 +46,21 @@ test('every image the page uses is served from the site and exists', () => {
   }
 });
 
+test('deploy payload: no legacy or unused static assets in dist', () => {
+  const banned = [
+    'assets/icons/shield-source.png',
+    'assets/certs/pokemon-professor.pdf',
+    'assets/logos/hackerrank.svg',
+    'assets/logos/rowan.png',
+    'assets/logos/pokeball.svg',
+    'assets/logos/sba4u.webp',
+  ];
+  for (const rel of banned) {
+    assert.equal(fs.existsSync(path.join(dist, rel)), false, rel);
+  }
+  assert.equal(fs.existsSync(path.join(dist, 'assets', 'certs')), false);
+});
+
 test('open port easter egg: only a console hint, hidden page, not in robots or sitemap', () => {
   assert.doesNotMatch(html, /31337|7a69/);
   assert.match(fs.readFileSync(path.join(dist, 'theme.js'), 'utf8'), /0x7a69/);

@@ -1,39 +1,29 @@
 # Portfolio site
 
-Static portfolio for Paul Joseph Romeo — markdown in, polished dark-theme HTML out.
+Static resume for Paul Romeo — [Astro](https://astro.build/) site, GitHub Pages deploy.
 
-## Edit content, not code
+## Edit content
 
-Everything on the site comes from `content/`:
+Resume sections and copy live in **`src/pages/index.astro`**. Global chrome, meta, and CSP-safe assets:
 
-| File | Renders as |
-|---|---|
-| `content/about.md` | About section |
-| `content/certifications.md` | Certification badges (`- **Name** | Issuer | Year`) |
-| `content/skills.md` | Skill chips (`## Category` + comma-separated list) |
-| `content/projects/*.md` | Project cards (front matter: title, tag, link, weight) |
+| Path | Role |
+|------|------|
+| `src/pages/index.astro` | Resume content and structure |
+| `src/layouts/Base.astro` | HTML shell, OG/Twitter meta, favicons |
+| `src/styles/site.css` | Design tokens and layout |
+| `public/theme.js` | Theme toggle, scroll reveal, console easter-egg hint |
+| `public/Paul-Romeo-Resume.pdf` | Downloadable one-page PDF (must match live wording; see tests) |
+
+Word source for manual PDF export: `tools/Paul-Romeo-Resume.docx`.
 
 ## Build & deploy
 
 ```bash
-python3 build.py        # renders site/index.html
-git push                # GitHub Pages workflow deploys site/ automatically
+npm ci
+npm test          # build to dist/ and run smoke tests
+git push          # main → GitHub Actions → GitHub Pages
 ```
 
-Keep `Paul-Romeo-Resume.pdf` in the repository root and the Word source at
-`tools/Paul-Romeo-Resume.docx`. The build copies both into `site/`; never edit
-generated output. Missing downloads fail the build.
+## Edge worker
 
-## Checks
-
-```bash
-python3 -B test_build.py
-python3 -B tools/test_resume.py
-python3 -B build.py
-python3 -B scripts/audit_static.py
-```
-
-Browser QA requires Playwright (QA only, not a build dependency). Serve `site/`
-locally, then run `scripts/audit_ui.py` and `scripts/audit_interactions.py` with
-the Python environment containing Playwright. Both accept a base URL and an
-output directory as positional arguments and exit nonzero on failed checks.
+`link-headers-worker/` adds RFC 8288 `Link` headers, `/.well-known/api-catalog`, and a small public `/status` API on Cloudflare (not part of the Astro build).

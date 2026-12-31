@@ -23,10 +23,12 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: Build site (Astro)
+      - name: Build site and run smoke tests
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
         run: |
           npm ci
-          npx astro build
+          npm test
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
           path: dist
