@@ -68,11 +68,11 @@ const PDF_TEXT_HASH = '26296b8cda57c6bd';
 test('resume PDF: the only download, one page, and made from the current wording', () => {
   const served = fs.readdirSync(dist).filter((f) => /\.(pdf|docx)$/i.test(f));
   assert.deepEqual(served, ['Paul-Romeo-Resume.pdf']);
-  assert.match(html, /<a href="\/Paul-Romeo-Resume\.pdf" download>Download PDF<\/a>/);
+  assert.match(html, /<a class="download" href="\/Paul-Romeo-Resume\.pdf" download>Download PDF<\/a>/);
   const pdf = fs.readFileSync(path.join(dist, served[0]), 'latin1');
   assert.equal((pdf.match(/\/Type\s*\/Page\b/g) || []).length, 1, 'the resume PDF must be one page');
   const text = html.match(/<main[\s\S]*<\/main>/)[0]
-    .replace(/<nav[\s\S]*?<\/nav>|<div class="stats"[\s\S]*?(?=<section)|<article class="entry web-only"[\s\S]*?<\/article>/g, '')
+    .replace(/<nav[\s\S]*?<\/nav>|<a class="download"[\s\S]*?<\/a>|<div class="stats"[\s\S]*?(?=<section)|<article class="entry web-only"[\s\S]*?<\/article>/g, '')
     .replace(/<[^>]+>|\s+/g, '').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
   const hash = require('node:crypto').createHash('sha256').update(text).digest('hex').slice(0, 16);
   assert.equal(hash, PDF_TEXT_HASH, 'page wording changed: make a new resume PDF (steps above this test)');
@@ -115,13 +115,13 @@ test('liquid glass: tokens, and fallbacks for no blur and less transparency', ()
   assert.match(css, /prefers-reduced-transparency/);
 });
 
-test('section nav lists every section in page order, and the print button is wired up', () => {
+test('section nav lists every section in page order, and there is no print button', () => {
   const nav = html.match(/<nav class="sections"[\s\S]*?<\/nav>/)[0];
   const targets = [...nav.matchAll(/href="#([a-z]+)"/g)].map((m) => m[1]);
   const sections = [...html.matchAll(/<section id="([a-z]+)"/g)].map((m) => m[1]);
   assert.deepEqual(targets, sections);
-  assert.match(nav, /<button class="print-btn" type="button">Print<\/button>/);
-  assert.match(fs.readFileSync(path.join(dist, 'theme.js'), 'utf8'), /window\.print\(\)/);
+  assert.doesNotMatch(html, />Print</);
+  assert.doesNotMatch(fs.readFileSync(path.join(dist, 'theme.js'), 'utf8'), /window\.print/);
 });
 
 test('certifications: nine link to the issuer page in a new tab, the rest are plain text', () => {
